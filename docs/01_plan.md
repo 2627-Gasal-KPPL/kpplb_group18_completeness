@@ -4,6 +4,14 @@
 
 TodoCLI adalah aplikasi to-do list yang dijalankan lewat terminal dan dibuat dengan Python. Aplikasi ini membantu mahasiswa mencatat dan mengecek tugas supaya tidak lupa.
 
+## Permasalahan
+
+Menurut penelitian, sekitar 70-95% dari mahasiswa mengaku pernah menunda bahkan melewatkan tugas kuliah setidaknya sekali. Dimana hal tersebut terjadi karena beberapa faktor seperti _Cognitive Overload_, Efek penundaan, fragmentasi informasi, dan tidak adanya pemicu kontekstual. Dan jika hal tersebut tidak ditangani dengan baik sejak awal, dapat menimbulkan berbagai permasalahan yang lebih besar kedepannya.
+
+## Pengguna
+
+Target pengguna dari aplikasi TodoCLI antara lain adalah mahasiswa, dimana mahasiswa sendiri memiliki berbagai aktivitas perkuliahan, organisasi, dan berbagai bidang pengembangan yang tentunya memiliki tugas dan tanggung jawabnya masing-masing. Informasi dari kegiatan-kegiatan tersebut sayangnya masih tersebar dan tidak terpusat. Sehingga kemungkinan besar agenda maupun tugas yang seharusnya dikerjakan mahasiswa bisa terlewat. 
+
 ## Ruang Lingkup
 
 ### Fitur yang Dibuat (In Scope)
