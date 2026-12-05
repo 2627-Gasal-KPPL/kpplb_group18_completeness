@@ -31,3 +31,7 @@ Target pengguna dari aplikasi TodoCLI antara lain adalah mahasiswa, dimana mahas
 4. Tampilan grafis.
 5. Notifikasi pengingat otomatis.
 6. Versi web maupun mobile.
+
+## Metodologi Pengembangan
+
+Pengembangan dari perangkat lunak ini menggunakan metodologi **Waterfall**. Hal tersebut ditentukan berdasarkan kejelasan dalam ruang lingkup dan proyek yang cukup kecil sehingga kemungkinan terjadi perubahan dari program sendiri cukup kecil. Dengan metodologi ini, tiap bagian berikutnya hanya bisa dimulai setelah tahap sebelumnya selesai dilakukan.
