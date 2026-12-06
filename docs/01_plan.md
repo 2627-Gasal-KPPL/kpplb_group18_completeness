@@ -16,13 +16,14 @@ Target pengguna aplikasi MyList.CLI adalah mahasiswa yang memiliki berbagai akti
 
 ### Fitur yang Dibuat (In Scope)
 
-1. **Tambah tugas**: pengguna dapat menambahkan tugas baru dengan mengisi judul.
-2. **Lihat tugas**: pengguna dapat melihat semua tugas beserta statusnya.
-3. **Edit tugas**: pengguna dapat mengubah judul tugas yang sudah tersimpan dengan memasukkan nomor tugas dan judul baru.
+1. **Tambah tugas**: pengguna dapat menambahkan tugas baru dengan mengisi judul, prioritas (*priority*), dan tenggat waktu (*due date*).
+2. **Lihat tugas**: pengguna dapat melihat semua tugas beserta status, prioritas, dan tenggat waktunya.
+3. **Edit tugas**: pengguna dapat mengubah judul, prioritas, atau tenggat waktu tugas yang sudah tersimpan dengan memasukkan nomor tugas.
 4. **Tandai selesai**: pengguna dapat menandai tugas sebagai selesai dengan memasukkan nomornya.
 5. **Hapus tugas**: pengguna dapat menghapus tugas dengan memasukkan nomornya.
 6. **Cari tugas**: pengguna dapat mencari tugas menggunakan kata kunci dari judul.
-7. **Penyimpanan data**: tugas disimpan dalam file JSON lokal dan dimuat kembali saat aplikasi dijalankan.
+7. **Filter tugas**: pengguna dapat menyaring daftar tugas berdasarkan status dan prioritas.
+8. **Penyimpanan data**: tugas disimpan dalam file JSON lokal dan dimuat kembali saat aplikasi dijalankan.
 
 ### Fitur yang Tidak Dibuat (Out of Scope)
 
@@ -47,8 +48,8 @@ Pengembangan dari perangkat lunak ini menggunakan metodologi **Waterfall**. Meto
 | **Day 4**<br>08 Des 2026 | **Use Case** | • Mengidentifikasi use case aplikasi<br>• Membuat use case diagram<br>• Menyusun deskripsi setiap use case<br>• Melakukan review dan finalisasi use case | Dokumen Use Case Diagram (`docs/03_use_case/use_case_diagram.png`) dan Dokumen Deskripsi Use Case (`docs/03_use_case/use_cases.md`) |
 | **Day 5**<br>09 Des 2026 | **Design** | • Menentukan desain perintah CLI<br>• Menentukan format dan struktur penyimpanan data<br>• Menentukan struktur dan fungsi kode<br>• Review dan validasi desain aplikasi | Dokumen Desain Sistem & Spesifikasi CLI (`docs/04_design.md`) |
 | **Day 6**<br>10 Des 2026 | **Implementation**<br>*(Core Features)* | • Mengimplementasikan struktur dasar aplikasi<br>• Mengimplementasikan mekanisme penyimpanan dan pemuatan data JSON<br>• Mengimplementasikan fitur tambah tugas<br>• Mengimplementasikan fitur lihat daftar tugas | Aplikasi CLI dapat dijalankan untuk menambahkan dan menampilkan tugas |
-| **Day 7**<br>11 Des 2026 | **Implementation**<br>*(Additional Features)* | • Mengimplementasikan fitur edit tugas<br>• Mengimplementasikan fitur tandai tugas sebagai selesai<br>• Mengimplementasikan fitur hapus tugas<br>• Mengimplementasikan fitur pencarian tugas | Seluruh fitur lanjutan, seperti edit, tandai selesai, hapus, dan cari tugas, dapat digunakan sesuai kebutuhan |
-| **Day 8**<br>12 Des 2026 | **Testing** | • Menyusun test case berdasarkan requirements<br>• Menguji fungsionalitas aplikasi<br>• Menguji validasi input dan kondisi khusus (*edge cases*)<br>• Memperbaiki bug berdasarkan hasil pengujian | Hasil pengujian terdokumentasi dan bug yang ditemukan telah ditangani |
+| **Day 7**<br>11 Des 2026 | **Implementation**<br>*(Additional Features)* | • Mengimplementasikan fitur edit tugas<br>• Mengimplementasikan fitur tandai tugas sebagai selesai<br>• Mengimplementasikan fitur hapus tugas<br>• Mengimplementasikan fitur pencarian tugas<br>• Mengimplementasikan fitur filter tugas berdasarkan status dan prioritas | Seluruh fitur lanjutan, seperti edit, tandai selesai, hapus, pencarian, dan filter tugas, dapat digunakan sesuai kebutuhan |
+| **Day 8**<br>12 Des 2026 | **Testing** | • Menyusun *test case* berdasarkan requirements<br>• Menguji fungsionalitas seluruh fitur aplikasi<br>• Menguji fitur pencarian dan filter berdasarkan status serta prioritas<br>• Menguji validasi input dan kondisi khusus (*edge cases*)<br>• Memperbaiki bug berdasarkan hasil pengujian | Hasil pengujian seluruh fitur terdokumentasi dan bug yang ditemukan telah ditangani |
 | **Day 9**<br>13 Des 2026 | **Finalization** | • Melakukan final review aplikasi<br>• Menyusun `README.md` dan petunjuk penggunaan<br>• Menyiapkan slide presentasi proyek<br>• Melakukan final check dan persiapan pengumpulan | Dokumentasi lengkap dan siap dikumpulkan |
 
 
@@ -60,13 +61,13 @@ Untuk meminimalkan konflik kode (*merge conflict*) dan memastikan pekerjaan berj
 - **Analisis Kebutuhan Fungsional & Deskripsi Use Case (Day 3–Day 4):** Mengidentifikasi kebutuhan fungsional beserta ID spesifikasinya pada `docs/02_requirements.md` (Day 3), kemudian menyusun deskripsi detail setiap *use case* (skenario utama & alternatif) pada `docs/03_use_case/use_cases.md` (Day 4).
 - **Perancangan Desain Perintah CLI & Struktur Kode (Day 5):** Menentukan desain sintaks perintah CLI (*subcommand*, argumen/*flags*, standar output & *exit codes*) serta merancang struktur folder dan fungsi kode aplikasi pada dokumen desain (`docs/04_design.md`).
 - **Implementasi Struktur Dasar & Fitur Lihat Daftar Tugas (Day 6):** Mengimplementasikan struktur dasar aplikasi CLI (*entry point*, *command parser*, dan *error handling* terpusat) serta mengembangkan logika dan antarmuka terminal untuk fitur **lihat daftar tugas** (termasuk format tampilan tabel daftar tugas).
-- **Implementasi Fitur Lanjutan — Penghapusan & Pencarian (Day 7):** Mengimplementasikan logika bisnis beserta antarmuka CLI untuk fitur **hapus tugas** (termasuk konfirmasi interaktif) dan **cari tugas** (pencarian kata kunci serta filter status/prioritas).
-- **Pengujian Validasi Input & Edge Cases (Day 8):** Menyusun skenario pengujian dan menguji ketahanan aplikasi terhadap input tidak valid, argumen kosong, ID tidak ditemukan, karakter khusus, serta kompatibilitas lintas terminal/OS.
+- **Implementasi Fitur Lanjutan — Penghapusan, Pencarian & Filter (Day 7):** Mengimplementasikan logika bisnis beserta antarmuka CLI untuk fitur **hapus tugas** (termasuk konfirmasi interaktif) dan **cari tugas** (pencarian kata kunci serta filter status/prioritas).
+- **Pengujian Validasi Input & Edge Cases (Day 8):** Menyusun skenario pengujian dan menguji ketahanan aplikasi terhadap input tidak valid, argumen kosong, nomor tugas tidak ditemukan, dan karakter khusus.
 
 ### B. Darwisy — Data Storage, Pemodelan Diagram & Fitur Mutasi (`[Storage & Logic]`)
 - **Identifikasi Masalah & Penyusunan Jadwal (Day 1–Day 2):** Mengidentifikasi permasalahan, target pengguna, serta menetapkan metodologi pengembangan perangkat lunak (Day 1), kemudian menetapkan pembagian tugas tim dan menyusun *timeline* pengerjaan proyek secara rinci pada `docs/01_plan.md` (Day 2).
 - **Spesifikasi Nonfungsional & Diagram Use Case (Day 3–Day 4):** Menentukan kebutuhan nonfungsional aplikasi dan melengkapi struktur dokumen spesifikasi kebutuhan pada `docs/02_requirements.md` (Day 3), kemudian mengidentifikasi daftar *use case* dan merancang *Use Case Diagram* (`docs/03_use_case/use_case_diagram.png`) (Day 4).
-- **Perancangan Format & Struktur Penyimpanan Data (Day 5):** Menentukan format, skema atribut tugas (`id`, `title`, `priority`, `due_date`, `status`, `created_at`), dan mekanisme penyimpanan data JSON dalam dokumen desain (`docs/04_design.md`).
+- **Perancangan Format & Struktur Penyimpanan Data (Day 5):** Menentukan format, skema atribut tugas (`title`, `priority`, `due_date`, `status`, `created_at`), serta mekanisme penyimpanan data JSON dalam dokumen desain (`docs/04_design.md`).
 - **Implementasi Penyimpanan JSON & Fitur Tambah Tugas (Day 6):** Mengimplementasikan modul penyimpanan dan pemuatan data JSON (inisialisasi file otomatis, operasi *save* & *load*, serta penanganan file kosong/korup) serta mengembangkan logika dan antarmuka perintah CLI untuk fitur **tambah tugas**.
 - **Implementasi Fitur Lanjutan — Pembaruan & Status Tugas (Day 7):** Mengimplementasikan logika bisnis beserta antarmuka perintah CLI untuk fitur **edit tugas** dan **tandai tugas selesai**, termasuk validasi perubahan data sebelum disimpan kembali ke file JSON.
 - **Pengujian Fungsional Aplikasi (Day 8):** Menyusun *test cases* berdasarkan dokumen kebutuhan aplikasi (`docs/02_requirements.md`) serta menguji kesesuaian seluruh fitur dan integritas pengolahan data dengan spesifikasi yang telah ditentukan.
