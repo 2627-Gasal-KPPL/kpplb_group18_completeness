@@ -42,33 +42,38 @@ Pengembangan dari perangkat lunak ini menggunakan metodologi **Waterfall**. Hal 
 | :--- | :--- | :--- | :--- |
 | **Day 1**<br>05 Des 2026 | **Planning** | • Inisialisasi repositori & manajemen proyek<br>• Menyiapkan GitHub Project Board<br>• Menentukan konsep, ruang lingkup, masalah, target pengguna, & metodologi | Repositori GitHub aktif & Project Board terkonfigurasi |
 | **Day 2**<br>06 Des 2026 | **Planning** | • Menetapkan pembagian tugas tim<br>• Menyusun timeline pengerjaan<br>• Mendokumentasikan & finalisasi rencana proyek | Dokumen Rencana Proyek (`docs/01_plan.md`) |
-| **Day 3**<br>07 Des 2026 | **Analysis / Requirements** | • Mengidentifikasi kebutuhan fungsional & ID spesifikasi<br>• Menentukan kebutuhan nonfungsional aplikasi<br>• Mendokumentasikan kebutuhan aplikasi | Dokumen Spesifikasi Kebutuhan Perangkat Lunak (`SRS.md`) |
-| **Day 4**<br>08 Des 2026 | **System & CLI Design** | • Merancang struktur folder & skema data lokal<br>• Merancang sintaks *command*, *subcommand*, & *flags*<br>• Menyepakati kontrak fungsi internal & standar *exit code* | Dokumen Desain Sistem & Spesifikasi CLI (`docs/04_design.md`) |
-| **Day 5**<br>09 Des 2026 | **Implementation**<br>*(Core CRUD)* | • Setup `pyproject.toml` & *argument parser* CLI<br>• Implementasi *Storage Manager* (baca/tulis lokal)<br>• Implementasi & integrasi perintah dasar `add` dan `list` | Aplikasi CLI berjalan untuk menambah dan menampilkan tugas |
-| **Day 6**<br>10 Des 2026 | **Implementation**<br>*(Secondary & UX)* | • Implementasi & integrasi `done`, `edit`, `delete`, dan `clear`<br>• Penambahan fitur filter, *sorting*, & *prompt* konfirmasi<br>• Implementasi *error handling* terpusat & *Code Review* | Seluruh fitur fungsional terintegrasi di *branch* utama |
-| **Day 7**<br>11 Des 2026 | **Testing & QA** | • Penulisan *unit test* (`pytest`) untuk modul inti<br>• Pengujian integrasi CLI, *edge case*, & lintas OS/shell<br>• Pencatatan dan perbaikan *bug* (*bug fixing* & *refactoring*) | Laporan hasil pengujian & kode bebas *bug* kritis |
-| **Day 8**<br>12 Des 2026 | **Packaging & Release** | • Konfigurasi *packaging* & uji coba instalasi lokal<br>• Penyusunan `README.md` (panduan instalasi & contoh perintah)<br>• Pembuatan rilis `v1.0.0`, demo akhir, & penutupan *board* | Rilis stabil `v1.0.0` di GitHub & dokumentasi lengkap |
+| **Day 3**<br>07 Des 2026 | **Analysis / Requirements** | • Mengidentifikasi kebutuhan fungsional & ID spesifikasi<br>• Menentukan kebutuhan nonfungsional aplikasi<br>• Mendokumentasikan kebutuhan aplikasi | Dokumen Spesifikasi Kebutuhan Perangkat Lunak (`Docs\SRS.md`) |
+| **Day 4**<br>08 Des 2026 | **Use Case** | • Mengidentifikasi Use Case Aplikasi<br>• Membuat Use Case Diagram<br>• Menyusun Deskripsi setiap Use Case<br>• Review dan Finalisasi Use Case | Dokumen Use Case Diagram, Dokumen Spesifikasi kebutuhan perangkat lunak (`Docs\SRS.md`) |
+| **Day 5**<br>09 Des 2026 | **System & CLI Design** | • Menentukan desain perintah CLI<br>• Menentukan format dan struktur penyimpanan data<br>• Menentukan struktur dan fungsi kode<br>• Review dan validasi desain aplikasi<br> | Dokumen Desain Sistem & Spesifikasi CLI (`docs/04_design.md`) |
+| **Day 6**<br>10 Des 2026 | **Implementation**<br>*(Core CRUD)* | • Mengimplementasikan struktur dasar aplikasi<br>• Mengimplementasikan Penyimpanan dan Pemuatan data JSON<br>• Mengimplementasikan fitur tambah tugas<br>• Mengimplmentasikan Fitur lihat daftar tugasi<br> | Aplikasi CLI berjalan untuk menambah dan menampilkan tugas |
+| **Day 7**<br>11 Des 2026 | **Implementation**<br>*(Secondary)* | • Mengimplementasikan fitur edit tugas<br>• Mengimplementasikan fitur tandai tugas selesai<br>• Mengimplementasikan fitur hapus tugas<br>• Mengimplementasikan fitur cari tugas<br> | Fitur  utama seperti edit tugas, tandai tugas selesai, hapus, dan cari tugas bekerja sebagaimana mestinya. |
+| **Day 8**<br>12 Des 2026 | **Testing & QA** | • Menyusun Test Cases Berdasarkan Requirementsl<br>• Menguji Fungsi Aplikasi<br>• Menguji Validasi Input dan Edge Cases<br>• Memperbaiki bug berdasarkan hasil pengujian<br> | Aplikasi matang dan siap digunakan |
+| **Day 9**<br>13 Des 2026 | **Final Review** | • Melakukan final review aplikasi<br>• Menyusun `README.md` dan petunjuk penggunaan<br>• Menyiapkan slide presentasi proyek<br>• Melakukan final check dan persiapan pengumpulan | Dokumentasi lengkap dan siap dikumpulkan |
+
 
 ## Pembagian Tugas
 
 Untuk meminimalkan konflik kode (*merge conflict*) dan memastikan pekerjaan berjalan paralel, tanggung jawab dibagi menjadi dua domain utama yang terpisah secara arsitektural, ditambah tanggung jawab kolaboratif.
 
-### A. Sheila — Core Logic & Data Layer (`[Core]`)
-Bertanggung jawab penuh atas logika bisnis internal, struktur data, dan integritas penyimpanan lokal.
-* **Perancangan Data & Arsitektur Internal:** Menentukan skema atribut tugas (`id`, `title`, `priority`, `due_date`, `status`, `created_at`) serta struktur folder modul inti (`models.py`, `storage.py`, `service.py`).
-* **Manajemen Penyimpanan (Storage Manager):** Mengimplementasikan operasi inisialisasi direktori, pembacaan (*load*), dan penulisan (*save*) data ke file lokal (JSON/SQLite) secara aman.
-* **Implementasi Logika Bisnis (CRUD & Filtering):** Membangun fungsi penambahan (`add`), pengambilan daftar (`list`), pembaruan (`edit`), perubahan status (`done`), penghapusan (`delete`/`clear`), serta logika filter dan pengurutan (*sorting*).
-* **Pengujian Unit (Unit Testing):** Menyusun dan menjalankan *unit test* menggunakan `pytest` untuk memastikan fungsi logika dan manipulasi data berjalan akurat.
-* **Manajemen Rilis:** Melakukan *tagging* versi rilis (`v1.0.0`) dan menyusun *release notes* di GitHub.
+### A. Sheila — Core Logic, Data & Analisis Sistem (`[Core]`)
+Bertanggung jawab penuh atas pemodelan sistem, logika bisnis internal, integritas penyimpanan data JSON, dan pengujian fungsional inti.
+* **Analisis Kebutuhan & Pemodelan Use Case (Day 3 – Day 4):** Mengidentifikasi kebutuhan fungsional beserta ID spesifikasinya (`Docs\SRS.md`), merancang *Use Case Diagram*, serta menyusun deskripsi detail untuk setiap *use case*.
+* **Perancangan Data & Struktur Fungsi Internal (Day 5):** Menentukan format dan skema penyimpanan data JSON serta merancang struktur dan fungsi kode inti (*storage* dan *service*) dalam dokumen desain (`docs/04_design.md`).
+* **Implementasi Penyimpanan & Fitur Inti (Day 6):** Mengimplementasikan mekanisme penyimpanan dan pemuatan data JSON serta logika bisnis untuk fitur **tambah tugas** dan **lihat daftar tugas**.
+* **Implementasi Fitur Sekunder (Day 7):** Mengimplementasikan logika bisnis untuk fitur **edit tugas** dan **cari tugas** (pencarian/filter data JSON).
+* **Pengujian Fungsi Aplikasi (Day 8):** Menyusun *test cases* berdasarkan dokumen *requirements* (`Docs\SRS.md`) dan menguji kebenaran seluruh fungsi inti serta manipulasi data.
+* **Dokumentasi Teknis & Slide Presentasi (Day 9):** Menyusun materi arsitektur sistem, alur *use case*, dan struktur data untuk **slide presentasi proyek**.
 
-### B. Darwisy — CLI Interface, Parser & Packaging (`[CLI]`)
-Bertanggung jawab penuh atas interaksi pengguna di terminal, *parsing* argumen, tampilan output, dan distribusi aplikasi.
-* **Perancangan & Implementasi Command Parser:** Merancang sintaks perintah (`add`, `list`, `done`, `edit`, `delete`, `clear`), *subcommand*, serta *flags* (`--help`, `--version`, `--priority`, `--status`, `--force`) menggunakan *library* CLI (`Typer` atau `argparse`).
-* **Antarmuka & Pengalaman Terminal (Terminal UX):** Merancang format output tabel ASCII yang rapi, pewarnaan status, *prompt* konfirmasi interaktif (`y/N`), serta standar pesan *error* (`stderr`) dan *exit code*.
-* **Setup Proyek & Packaging:** Mengonfigurasi `pyproject.toml`, *virtual environment*, dan memastikan aplikasi dapat diinstal secara lokal/global melalui `pip install .`.
-* **Pengujian Integrasi & Lintas Lingkungan:** Menguji seluruh kombinasi argumen CLI, *edge case* input pengguna, serta kompatibilitas tampilan di berbagai sistem operasi dan *shell* (Bash/Zsh/PowerShell).
+### B. Darwisy— CLI Interface, Parser & Dokumentasi Pengguna (`[CLI]`)
+Bertanggung jawab penuh atas spesifikasi nonfungsional, interaksi pengguna di terminal, *parsing* argumen perintah, dan validasi input.
+* **Spesifikasi Nonfungsional & Dokumentasi Kebutuhan (Day 3 – Day 4):** Menentukan kebutuhan nonfungsional aplikasi, menyusun dokumen spesifikasi kebutuhan (`Docs\SRS.md`), serta mendokumentasikan hasil finalisasi *use case*.
+* **Perancangan Desain Perintah CLI (Day 5):** Menentukan sintaks perintah CLI, *subcommand*, argumen, dan format tampilan output terminal pada dokumen desain (`docs/04_design.md`).
+* **Implementasi Struktur Dasar & Antarmuka CRUD Utama (Day 6):** Mengimplementasikan struktur dasar aplikasi CLI (*entry point* & *command parser*) serta menghubungkan antarmuka terminal untuk fitur **tambah tugas** dan **lihat daftar tugas**.
+* **Implementasi Antarmuka Fitur Sekunder (Day 7):** Menghubungkan perintah CLI dan tampilan terminal untuk fitur **tandai tugas selesai** dan **hapus tugas** (termasuk konfirmasi/validasi argumen).
+* **Pengujian Validasi Input & Edge Cases (Day 8):** Menguji ketahanan aplikasi terhadap input tidak valid, argumen kosong, dan *edge cases* di terminal.
+* **Panduan Pengguna (`README.md`) (Day 9):** Menyusun `README.md` lengkap berisi cara instalasi, petunjuk penggunaan setiap perintah CLI, dan contoh output.
 
 ### C. Tanggung Jawab Bersama (`[Shared]`)
-* **Perencanaan & Analisis Awal:** Penyusunan konsep, ruang lingkup, pembagian tugas, timeline, serta identifikasi kebutuhan fungsional dan nonfungsional (Day 1 – Day 3).
-* **Sinkronisasi Kontrak Antarmuka:** Menyepakati *function signature* antara lapisan `[CLI]` dan `[Core]` agar integrasi berjalan lancar (Day 4).
-* **Code Review & Quality Control:** Saling memeriksa kode melalui *Pull Request* sebelum digabungkan ke *branch* utama (`main`), menangani *bug fixing*, serta menyusun dokumentasi akhir (`README.md`).
+* **Inisialisasi & Perencanaan Proyek (Day 1 – Day 2):** Menyiapkan repositori GitHub, GitHub Project Board, menentukan ruang lingkup/metodologi, menetapkan pembagian tugas, menyusun timeline, dan memfinalisasi `docs/01_plan.md`.
+* **Review & Validasi Desain (Day 4 – Day 5):** Melakukan *review* dan finalisasi *Use Case* serta menyepakati kontrak fungsi antara lapisan `[CLI]` dan `[Core]` dalam `docs/04_design.md`.
+* **Perbaikan Bug & Final Check (Day 8 – Day 9):** Melakukan *bug fixing* berdasarkan hasil pengujian, menjalankan *final review* aplikasi secara menyeluruh, melengkapi slide presentasi, dan melakukan pengecekan akhir sebelum pengumpulan.
