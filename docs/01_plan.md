@@ -55,29 +55,26 @@ Pengembangan dari perangkat lunak ini menggunakan metodologi **Waterfall**. Meto
 ## Pembagian Tugas
 
 Untuk meminimalkan konflik kode (*merge conflict*) dan memastikan pekerjaan berjalan paralel, tanggung jawab dibagi menjadi dua domain utama yang terpisah secara arsitektural, ditambah tanggung jawab kolaboratif.
+### A. Sheila — CLI Interface, Desain Perintah & Arsitektur Kode (`[CLI & Architecture]`)
+- **Inisialisasi & Perencanaan Awal (Day 1–Day 2):** Melakukan inisialisasi repositori dan konfigurasi manajemen proyek, menyiapkan GitHub Project Board, serta menentukan konsep dan ruang lingkup aplikasi (Day 1), kemudian mendokumentasikan rencana proyek (`docs/01_plan.md`) serta melakukan *review* dan finalisasi perencanaan (Day 2).
+- **Analisis Kebutuhan Fungsional & Deskripsi Use Case (Day 3–Day 4):** Mengidentifikasi kebutuhan fungsional beserta ID spesifikasinya pada `docs/02_requirements.md` (Day 3), kemudian menyusun deskripsi detail setiap *use case* (skenario utama & alternatif) pada `docs/03_use_case/use_cases.md` (Day 4).
+- **Perancangan Desain Perintah CLI & Struktur Kode (Day 5):** Menentukan desain sintaks perintah CLI (*subcommand*, argumen/*flags*, standar output & *exit codes*) serta merancang struktur folder dan fungsi kode aplikasi pada dokumen desain (`docs/04_design.md`).
+- **Implementasi Struktur Dasar & Fitur Lihat Daftar Tugas (Day 6):** Mengimplementasikan struktur dasar aplikasi CLI (*entry point*, *command parser*, dan *error handling* terpusat) serta mengembangkan logika dan antarmuka terminal untuk fitur **lihat daftar tugas** (termasuk format tampilan tabel daftar tugas).
+- **Implementasi Fitur Lanjutan — Penghapusan & Pencarian (Day 7):** Mengimplementasikan logika bisnis beserta antarmuka CLI untuk fitur **hapus tugas** (termasuk konfirmasi interaktif) dan **cari tugas** (pencarian kata kunci serta filter status/prioritas).
+- **Pengujian Validasi Input & Edge Cases (Day 8):** Menyusun skenario pengujian dan menguji ketahanan aplikasi terhadap input tidak valid, argumen kosong, ID tidak ditemukan, karakter khusus, serta kompatibilitas lintas terminal/OS.
 
-### A. Sheila — Core Logic, Data & Analisis Sistem (`[Core]`)
-Bertanggung jawab penuh atas pemodelan sistem, logika bisnis internal, integritas penyimpanan data JSON, dan pengujian fungsional inti.
-* **Analisis Kebutuhan & Pemodelan Use Case (Day 3–Day 4):** Mengidentifikasi kebutuhan fungsional beserta ID spesifikasinya dan mendokumentasikan kebutuhan aplikasi dalam `docs/02_requirements.md` (Day 3), kemudian merancang *Use Case Diagram* (`docs/03_use_case/use_case_diagram.png`) serta menyusun deskripsi setiap *use case* (`docs/03_use_case/use_cases.md`) (Day 4).
-* **Perancangan Data & Struktur Fungsi Internal (Day 5):** Menentukan format dan skema penyimpanan data JSON serta merancang struktur dan fungsi kode inti (*storage* dan *service*) dalam dokumen desain (`docs/04_design.md`).
-* **Implementasi Penyimpanan & Fitur Inti (Day 6):** Mengimplementasikan mekanisme penyimpanan dan pemuatan data JSON serta logika bisnis untuk fitur **tambah tugas** dan **lihat daftar tugas**.
-* **Implementasi Fitur Lanjutan (Day 7):** Mengimplementasikan logika bisnis untuk fitur **edit tugas**, **tandai tugas selesai**, **hapus tugas**, dan **cari tugas**, termasuk proses perubahan, penghapusan, serta pencarian data dalam penyimpanan JSON.
-* **Pengujian Fungsional Aplikasi (Day 8):** Menyusun *test cases* berdasarkan dokumen kebutuhan aplikasi (`docs/02_requirements.md`) serta menguji kesesuaian seluruh fitur dan proses pengolahan data dengan kebutuhan yang telah ditentukan.
-* **Dokumentasi Teknis & Slide Presentasi (Day 9):** Menyusun materi arsitektur sistem, alur *use case*, dan struktur data untuk **slide presentasi proyek**.
-
-### B. Darwisy — CLI Interface, Parser & Dokumentasi Pengguna (`[CLI]`)
-Bertanggung jawab penuh atas spesifikasi nonfungsional, interaksi pengguna di terminal, *parsing* argumen perintah, dan validasi input.
-* **Spesifikasi Nonfungsional & Dokumentasi Kebutuhan (Day 3–Day 4):** Menentukan kebutuhan nonfungsional aplikasi dan membantu menyusun serta melengkapi dokumen spesifikasi kebutuhan (`docs/02_requirements.md`) pada Day 3, kemudian membantu proses review dan finalisasi dokumentasi use case pada Day 4.
-* **Perancangan Desain Perintah CLI (Day 5):** Menentukan sintaks perintah CLI, *subcommand*, argumen, dan format tampilan output terminal pada dokumen desain (`docs/04_design.md`).
-* **Implementasi Struktur Dasar & Antarmuka Fitur Inti (Day 6):** Mengimplementasikan struktur dasar aplikasi CLI (*entry point* & *command parser*) serta menghubungkan antarmuka terminal untuk fitur **tambah tugas** dan **lihat daftar tugas**.
-* **Implementasi Antarmuka Fitur Lanjutan (Day 7):** Menghubungkan perintah CLI dan tampilan terminal untuk fitur **edit tugas**, **tandai tugas selesai**, **hapus tugas**, dan **cari tugas**, termasuk validasi argumen serta penanganan input pengguna.
-* **Pengujian Validasi Input & Edge Cases (Day 8):** Menguji ketahanan aplikasi terhadap input tidak valid, argumen kosong, dan *edge cases* di terminal.
-* **Panduan Pengguna (`README.md`) (Day 9):** Menyusun `README.md` yang berisi deskripsi aplikasi, prasyarat untuk menjalankan aplikasi, cara menjalankan program melalui terminal, petunjuk penggunaan setiap perintah CLI, dan contoh penggunaan beserta output.
+### B. Darwisy — Data Storage, Pemodelan Diagram & Fitur Mutasi (`[Storage & Logic]`)
+- **Identifikasi Masalah & Penyusunan Jadwal (Day 1–Day 2):** Mengidentifikasi permasalahan, target pengguna, serta menetapkan metodologi pengembangan perangkat lunak (Day 1), kemudian menetapkan pembagian tugas tim dan menyusun *timeline* pengerjaan proyek secara rinci pada `docs/01_plan.md` (Day 2).
+- **Spesifikasi Nonfungsional & Diagram Use Case (Day 3–Day 4):** Menentukan kebutuhan nonfungsional aplikasi dan melengkapi struktur dokumen spesifikasi kebutuhan pada `docs/02_requirements.md` (Day 3), kemudian mengidentifikasi daftar *use case* dan merancang *Use Case Diagram* (`docs/03_use_case/use_case_diagram.png`) (Day 4).
+- **Perancangan Format & Struktur Penyimpanan Data (Day 5):** Menentukan format, skema atribut tugas (`id`, `title`, `priority`, `due_date`, `status`, `created_at`), dan mekanisme penyimpanan data JSON dalam dokumen desain (`docs/04_design.md`).
+- **Implementasi Penyimpanan JSON & Fitur Tambah Tugas (Day 6):** Mengimplementasikan modul penyimpanan dan pemuatan data JSON (inisialisasi file otomatis, operasi *save* & *load*, serta penanganan file kosong/korup) serta mengembangkan logika dan antarmuka perintah CLI untuk fitur **tambah tugas**.
+- **Implementasi Fitur Lanjutan — Pembaruan & Status Tugas (Day 7):** Mengimplementasikan logika bisnis beserta antarmuka perintah CLI untuk fitur **edit tugas** dan **tandai tugas selesai**, termasuk validasi perubahan data sebelum disimpan kembali ke file JSON.
+- **Pengujian Fungsional Aplikasi (Day 8):** Menyusun *test cases* berdasarkan dokumen kebutuhan aplikasi (`docs/02_requirements.md`) serta menguji kesesuaian seluruh fitur dan integritas pengolahan data dengan spesifikasi yang telah ditentukan.
 
 ### C. Tanggung Jawab Bersama (`[Shared]`)
-* **Inisialisasi & Perencanaan Proyek (Day 1 – Day 2):** Menyiapkan repositori GitHub, GitHub Project Board, menentukan ruang lingkup/metodologi, menetapkan pembagian tugas, menyusun timeline, dan memfinalisasi `docs/01_plan.md`.
-* **Review & Validasi Desain (Day 4 – Day 5):** Melakukan *review* dan finalisasi *Use Case* serta menyepakati kontrak fungsi antara lapisan `[CLI]` dan `[Core]` dalam `docs/04_design.md`.
-* **Perbaikan Bug & Final Check (Day 8 – Day 9):** Melakukan *bug fixing* berdasarkan hasil pengujian, menjalankan *final review* aplikasi secara menyeluruh, melengkapi slide presentasi, dan melakukan pengecekan akhir sebelum pengumpulan.
+- **Review & Sinkronisasi Antar Fase (Day 2–Day 5):** Melakukan *review* dokumen perencanaan, dokumen spesifikasi kebutuhan, dan *use case*, serta menyepakati kontrak fungsi antara lapisan CLI (`Sheila`) dan lapisan penyimpanan JSON (`Darwisy`) pada tahap desain.
+- **Integrasi Kode & Perbaikan Bug (Day 6–Day 8):** Saling melakukan *Pull Request review* sebelum menggabungkan kode ke *branch* utama serta melakukan *bug fixing* berdasarkan hasil pengujian fungsional maupun *edge cases*.
+- **Dokumentasi Akhir, Presentasi & Final Review (Day 9):** Menyusun `README.md` beserta petunjuk instalasi dan penggunaan aplikasi, menyiapkan slide presentasi proyek, melakukan *final review* aplikasi secara menyeluruh, dan menjalankan *final check* sebelum pengumpulan.
 
 ## Referensi
 
