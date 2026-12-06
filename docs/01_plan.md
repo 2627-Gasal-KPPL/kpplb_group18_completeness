@@ -48,3 +48,27 @@ Pengembangan dari perangkat lunak ini menggunakan metodologi **Waterfall**. Hal 
 | **Day 6**<br>10 Des 2026 | **Implementation**<br>*(Secondary & UX)* | • Implementasi & integrasi `done`, `edit`, `delete`, dan `clear`<br>• Penambahan fitur filter, *sorting*, & *prompt* konfirmasi<br>• Implementasi *error handling* terpusat & *Code Review* | Seluruh fitur fungsional terintegrasi di *branch* utama |
 | **Day 7**<br>11 Des 2026 | **Testing & QA** | • Penulisan *unit test* (`pytest`) untuk modul inti<br>• Pengujian integrasi CLI, *edge case*, & lintas OS/shell<br>• Pencatatan dan perbaikan *bug* (*bug fixing* & *refactoring*) | Laporan hasil pengujian & kode bebas *bug* kritis |
 | **Day 8**<br>12 Des 2026 | **Packaging & Release** | • Konfigurasi *packaging* & uji coba instalasi lokal<br>• Penyusunan `README.md` (panduan instalasi & contoh perintah)<br>• Pembuatan rilis `v1.0.0`, demo akhir, & penutupan *board* | Rilis stabil `v1.0.0` di GitHub & dokumentasi lengkap |
+
+## Pembagian Tugas
+
+Untuk meminimalkan konflik kode (*merge conflict*) dan memastikan pekerjaan berjalan paralel, tanggung jawab dibagi menjadi dua domain utama yang terpisah secara arsitektural, ditambah tanggung jawab kolaboratif.
+
+### A. Sheila — Core Logic & Data Layer (`[Core]`)
+Bertanggung jawab penuh atas logika bisnis internal, struktur data, dan integritas penyimpanan lokal.
+* **Perancangan Data & Arsitektur Internal:** Menentukan skema atribut tugas (`id`, `title`, `priority`, `due_date`, `status`, `created_at`) serta struktur folder modul inti (`models.py`, `storage.py`, `service.py`).
+* **Manajemen Penyimpanan (Storage Manager):** Mengimplementasikan operasi inisialisasi direktori, pembacaan (*load*), dan penulisan (*save*) data ke file lokal (JSON/SQLite) secara aman.
+* **Implementasi Logika Bisnis (CRUD & Filtering):** Membangun fungsi penambahan (`add`), pengambilan daftar (`list`), pembaruan (`edit`), perubahan status (`done`), penghapusan (`delete`/`clear`), serta logika filter dan pengurutan (*sorting*).
+* **Pengujian Unit (Unit Testing):** Menyusun dan menjalankan *unit test* menggunakan `pytest` untuk memastikan fungsi logika dan manipulasi data berjalan akurat.
+* **Manajemen Rilis:** Melakukan *tagging* versi rilis (`v1.0.0`) dan menyusun *release notes* di GitHub.
+
+### B. Darwisy — CLI Interface, Parser & Packaging (`[CLI]`)
+Bertanggung jawab penuh atas interaksi pengguna di terminal, *parsing* argumen, tampilan output, dan distribusi aplikasi.
+* **Perancangan & Implementasi Command Parser:** Merancang sintaks perintah (`add`, `list`, `done`, `edit`, `delete`, `clear`), *subcommand*, serta *flags* (`--help`, `--version`, `--priority`, `--status`, `--force`) menggunakan *library* CLI (`Typer` atau `argparse`).
+* **Antarmuka & Pengalaman Terminal (Terminal UX):** Merancang format output tabel ASCII yang rapi, pewarnaan status, *prompt* konfirmasi interaktif (`y/N`), serta standar pesan *error* (`stderr`) dan *exit code*.
+* **Setup Proyek & Packaging:** Mengonfigurasi `pyproject.toml`, *virtual environment*, dan memastikan aplikasi dapat diinstal secara lokal/global melalui `pip install .`.
+* **Pengujian Integrasi & Lintas Lingkungan:** Menguji seluruh kombinasi argumen CLI, *edge case* input pengguna, serta kompatibilitas tampilan di berbagai sistem operasi dan *shell* (Bash/Zsh/PowerShell).
+
+### C. Tanggung Jawab Bersama (`[Shared]`)
+* **Perencanaan & Analisis Awal:** Penyusunan konsep, ruang lingkup, pembagian tugas, timeline, serta identifikasi kebutuhan fungsional dan nonfungsional (Day 1 – Day 3).
+* **Sinkronisasi Kontrak Antarmuka:** Menyepakati *function signature* antara lapisan `[CLI]` dan `[Core]` agar integrasi berjalan lancar (Day 4).
+* **Code Review & Quality Control:** Saling memeriksa kode melalui *Pull Request* sebelum digabungkan ke *branch* utama (`main`), menangani *bug fixing*, serta menyusun dokumentasi akhir (`README.md`).
