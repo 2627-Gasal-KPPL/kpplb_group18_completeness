@@ -35,3 +35,16 @@ Target pengguna dari aplikasi TodoCLI antara lain adalah mahasiswa, dimana mahas
 ## Metodologi Pengembangan
 
 Pengembangan dari perangkat lunak ini menggunakan metodologi **Waterfall**. Hal tersebut ditentukan berdasarkan kejelasan dalam ruang lingkup dan proyek yang cukup kecil sehingga kemungkinan terjadi perubahan dari program sendiri cukup kecil. Dengan metodologi ini, tiap bagian berikutnya hanya bisa dimulai setelah tahap sebelumnya selesai dilakukan.
+
+## Timeline
+
+| Hari & Tanggal | Fase SDLC | Target Utama (Milestones) | Deliverable / Output |
+| :--- | :--- | :--- | :--- |
+| **Day 1**<br>05 Des 2026 | **Planning** | • Inisialisasi repositori & manajemen proyek<br>• Menyiapkan GitHub Project Board<br>• Menentukan konsep, ruang lingkup, masalah, target pengguna, & metodologi | Repositori GitHub aktif & Project Board terkonfigurasi |
+| **Day 2**<br>06 Des 2026 | **Planning** | • Menetapkan pembagian tugas tim<br>• Menyusun timeline pengerjaan<br>• Mendokumentasikan & finalisasi rencana proyek | Dokumen Rencana Proyek (`docs/01_plan.md`) |
+| **Day 3**<br>07 Des 2026 | **Analysis / Requirements** | • Mengidentifikasi kebutuhan fungsional & ID spesifikasi<br>• Menentukan kebutuhan nonfungsional aplikasi<br>• Mendokumentasikan kebutuhan aplikasi | Dokumen Spesifikasi Kebutuhan Perangkat Lunak (`SRS.md`) |
+| **Day 4**<br>08 Des 2026 | **System & CLI Design** | • Merancang struktur folder & skema data lokal<br>• Merancang sintaks *command*, *subcommand*, & *flags*<br>• Menyepakati kontrak fungsi internal & standar *exit code* | Dokumen Desain Sistem & Spesifikasi CLI (`docs/04_design.md`) |
+| **Day 5**<br>09 Des 2026 | **Implementation**<br>*(Core CRUD)* | • Setup `pyproject.toml` & *argument parser* CLI<br>• Implementasi *Storage Manager* (baca/tulis lokal)<br>• Implementasi & integrasi perintah dasar `add` dan `list` | Aplikasi CLI berjalan untuk menambah dan menampilkan tugas |
+| **Day 6**<br>10 Des 2026 | **Implementation**<br>*(Secondary & UX)* | • Implementasi & integrasi `done`, `edit`, `delete`, dan `clear`<br>• Penambahan fitur filter, *sorting*, & *prompt* konfirmasi<br>• Implementasi *error handling* terpusat & *Code Review* | Seluruh fitur fungsional terintegrasi di *branch* utama |
+| **Day 7**<br>11 Des 2026 | **Testing & QA** | • Penulisan *unit test* (`pytest`) untuk modul inti<br>• Pengujian integrasi CLI, *edge case*, & lintas OS/shell<br>• Pencatatan dan perbaikan *bug* (*bug fixing* & *refactoring*) | Laporan hasil pengujian & kode bebas *bug* kritis |
+| **Day 8**<br>12 Des 2026 | **Packaging & Release** | • Konfigurasi *packaging* & uji coba instalasi lokal<br>• Penyusunan `README.md` (panduan instalasi & contoh perintah)<br>• Pembuatan rilis `v1.0.0`, demo akhir, & penutupan *board* | Rilis stabil `v1.0.0` di GitHub & dokumentasi lengkap |
