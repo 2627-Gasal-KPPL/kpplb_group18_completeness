@@ -60,12 +60,12 @@ MyList.CLI membutuhkan **8 fitur fungsional** dan **5 atribut data tugas**. Atri
 #### Spesifikasi Kebutuhan Non-Fungsional
 
 | ID | Kategori | Spesifikasi Kebutuhan |
-|---|---|---|---|
-| NFR-01 | Performance | Aplikasi harus merespons dan menampilkan output perintah CLI dalam waktu kurang dari 1 detik. |
-| NFR-02 | Reliability | Data tugas harus tersimpan permanen di file lokal dalam bentuk `.json` setelah program ditutup, dan aplikasi otomatis membuat file JSON baru jika file belum ada. |
-| NFR-03 | Error Handling | Aplikasi tidak boleh crash jika pengguna memasukkan ID tugas yang tidka valid. Kemudian menampilkan pesan peringatan ang jelas di terminal. |
-| NFR-04 | Usabilty | Tersedia menu bantuan seta tampilan daftar tugas yang rapi dan mudah dibaca di terminal |
-| NFR-05 | Portability | Aplikasi dapat dijalankan menggunakan Python 3.10+ di lingkungan windows maupun linux tanpa memerlukan instalasi pustaka pihak ketiga yang rumit. |
+| --- | --- | --- |
+| NFR1 | Performance | Aplikasi harus merespons dan menampilkan output perintah CLI dalam waktu kurang dari 1 detik. |
+| NFR2 | Reliability | Data tugas harus tersimpan permanen di file lokal dalam bentuk `.json` setelah program ditutup, dan aplikasi otomatis membuat file JSON baru jika file belum ada. |
+| NFR3 | Error Handling | Aplikasi tidak boleh *crash* jika pengguna memasukkan ID atau nomor tugas yang tidak valid, serta harus menampilkan pesan peringatan yang jelas di terminal. |
+| NFR4 | Usability | Tersedia menu bantuan serta tampilan daftar tugas yang rapi dan mudah dibaca di terminal. |
+| NFR5 | Portability | Aplikasi dapat dijalankan menggunakan Python 3.10+ di lingkungan Windows maupun Linux tanpa memerlukan instalasi pustaka pihak ketiga yang rumit. |
 
 
 
