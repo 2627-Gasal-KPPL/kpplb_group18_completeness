@@ -43,16 +43,16 @@ MyList.CLI membutuhkan **8 fitur fungsional** dan **5 atribut data tugas**. Atri
 - **Format tenggat waktu**: `YYYY-MM-DD`, misalnya `2026-12-31`.
 - **Format `created_at`**: `YYYY-MM-DD HH:MM:SS`.
 
-#### Spesifikasi Kebutuhan
+#### Spesifikasi Kebutuhan Fungsional
 
 | ID | Kebutuhan | Spesifikasi | Sumber |
 |---|---|---|---|
-| R1 | Pengguna dapat menambahkan tugas baru dengan mengisi judul, prioritas, dan tenggat waktu. | Judul wajib diisi dan tidak boleh kosong. Prioritas dan tenggat waktu harus sesuai nilai dan format yang valid, jika tidak sistem menampilkan pesan kesalahan dan tugas tidak disimpan. Tugas yang berhasil ditambahkan berstatus `belum selesai`. | Fitur 1 |
-| R2 | Pengguna dapat melihat seluruh tugas beserta nomor tugas, judul, status, prioritas, dan tenggat waktu. | Daftar ditampilkan dalam bentuk tabel di terminal. Jika belum ada tugas, sistem menampilkan pesan bahwa daftar kosong. | Fitur 2 |
-| R3 | Pengguna dapat mengubah judul, prioritas, atau tenggat waktu tugas berdasarkan nomor tugas. | Minimal satu data diubah. Nilai baru divalidasi seperti pada R1. Jika nomor tugas tidak ditemukan, sistem menampilkan pesan kesalahan. | Fitur 3 |
-| R4 | Pengguna dapat menandai tugas sebagai selesai berdasarkan nomor tugas. | Status berubah menjadi `selesai`. Jika nomor tidak ditemukan, sistem menampilkan pesan kesalahan. Jika tugas sudah selesai, sistem memberi tahu pengguna. | Fitur 4 |
-| R5 | Pengguna dapat menghapus tugas berdasarkan nomor tugas. | Tugas dihapus dari daftar dan dari file penyimpanan. Jika nomor tidak ditemukan, sistem menampilkan pesan kesalahan. | Fitur 5 |
-| R6 | Pengguna dapat mencari tugas berdasarkan kata kunci yang terdapat pada judul. | Pencarian tidak membedakan huruf besar dan kecil, dan cukup mencocokkan sebagian kata. Jika tidak ada hasil, sistem menampilkan pesan bahwa tugas tidak ditemukan. | Fitur 6 |
-| R7 | Pengguna dapat memfilter daftar tugas berdasarkan status dan prioritas. | Filter dapat dipakai berdasarkan status, prioritas, atau keduanya sekaligus. Nilai filter yang tidak valid ditolak dengan pesan kesalahan. Jika tidak ada hasil, sistem menampilkan pesan yang sesuai. | Fitur 7 |
-| R8 | Data tugas disimpan ke dalam file JSON dan dimuat kembali ketika aplikasi dijalankan. | Data disimpan otomatis setiap kali ada perubahan (tambah, edit, selesai, hapus). Jika file belum ada, sistem membuat file kosong. Jika file rusak atau tidak terbaca, sistem menampilkan peringatan dan tidak menimpa file lama. | Fitur 8 |
-| R9 | Sistem mencatat tanggal dan waktu pembuatan setiap tugas secara otomatis. | Nilai `created_at` diisi sistem saat tugas dibuat, tidak dapat diisi atau diubah pengguna, dan tersimpan di file JSON. | Atribut `created_at` |
+| FR1 | Pengguna dapat menambahkan tugas baru dengan mengisi judul, prioritas, dan tenggat waktu. | Judul wajib diisi dan tidak boleh kosong. Prioritas dan tenggat waktu harus sesuai nilai dan format yang valid, jika tidak sistem menampilkan pesan kesalahan dan tugas tidak disimpan. Tugas yang berhasil ditambahkan berstatus `belum selesai`. | Fitur 1 |
+| FR2 | Pengguna dapat melihat seluruh tugas beserta nomor tugas, judul, status, prioritas, dan tenggat waktu. | Daftar ditampilkan dalam bentuk tabel di terminal. Jika belum ada tugas, sistem menampilkan pesan bahwa daftar kosong. | Fitur 2 |
+| FR3 | Pengguna dapat mengubah judul, prioritas, atau tenggat waktu tugas berdasarkan nomor tugas. | Minimal satu data diubah. Nilai baru divalidasi seperti pada R1. Jika nomor tugas tidak ditemukan, sistem menampilkan pesan kesalahan. | Fitur 3 |
+| FR4 | Pengguna dapat menandai tugas sebagai selesai berdasarkan nomor tugas. | Status berubah menjadi `selesai`. Jika nomor tidak ditemukan, sistem menampilkan pesan kesalahan. Jika tugas sudah selesai, sistem memberi tahu pengguna. | Fitur 4 |
+| FR5 | Pengguna dapat menghapus tugas berdasarkan nomor tugas. | Tugas dihapus dari daftar dan dari file penyimpanan. Jika nomor tidak ditemukan, sistem menampilkan pesan kesalahan. | Fitur 5 |
+| FR6 | Pengguna dapat mencari tugas berdasarkan kata kunci yang terdapat pada judul. | Pencarian tidak membedakan huruf besar dan kecil, dan cukup mencocokkan sebagian kata. Jika tidak ada hasil, sistem menampilkan pesan bahwa tugas tidak ditemukan. | Fitur 6 |
+| FR7 | Pengguna dapat memfilter daftar tugas berdasarkan status dan prioritas. | Filter dapat dipakai berdasarkan status, prioritas, atau keduanya sekaligus. Nilai filter yang tidak valid ditolak dengan pesan kesalahan. Jika tidak ada hasil, sistem menampilkan pesan yang sesuai. | Fitur 7 |
+| FR8 | Data tugas disimpan ke dalam file JSON dan dimuat kembali ketika aplikasi dijalankan. | Data disimpan otomatis setiap kali ada perubahan (tambah, edit, selesai, hapus). Jika file belum ada, sistem membuat file kosong. Jika file rusak atau tidak terbaca, sistem menampilkan peringatan dan tidak menimpa file lama. | Fitur 8 |
+| FR9 | Sistem mencatat tanggal dan waktu pembuatan setiap tugas secara otomatis. | Nilai `created_at` diisi sistem saat tugas dibuat, tidak dapat diisi atau diubah pengguna, dan tersimpan di file JSON. | Atribut `created_at` |
