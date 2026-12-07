@@ -56,3 +56,16 @@ MyList.CLI membutuhkan **8 fitur fungsional** dan **5 atribut data tugas**. Atri
 | FR7 | Pengguna dapat memfilter daftar tugas berdasarkan status dan prioritas. | Filter dapat dipakai berdasarkan status, prioritas, atau keduanya sekaligus. Nilai filter yang tidak valid ditolak dengan pesan kesalahan. Jika tidak ada hasil, sistem menampilkan pesan yang sesuai. | Fitur 7 |
 | FR8 | Data tugas disimpan ke dalam file JSON dan dimuat kembali ketika aplikasi dijalankan. | Data disimpan otomatis setiap kali ada perubahan (tambah, edit, selesai, hapus). Jika file belum ada, sistem membuat file kosong. Jika file rusak atau tidak terbaca, sistem menampilkan peringatan dan tidak menimpa file lama. | Fitur 8 |
 | FR9 | Sistem mencatat tanggal dan waktu pembuatan setiap tugas secara otomatis. | Nilai `created_at` diisi sistem saat tugas dibuat, tidak dapat diisi atau diubah pengguna, dan tersimpan di file JSON. | Atribut `created_at` |
+
+#### Spesifikasi Kebutuhan Non-Fungsional
+
+| ID | Kategori | Spesifikasi Kebutuhan |
+|---|---|---|---|
+| NFR-01 | Performance | Aplikasi harus merespons dan menampilkan output perintah CLI dalam waktu kurang dari 1 detik. |
+| NFR-02 | Reliability | Data tugas harus tersimpan permanen di file lokal dalam bentuk `.json` setelah program ditutup, dan aplikasi otomatis membuat file JSON baru jika file belum ada. |
+| NFR-03 | Error Handling | Aplikasi tidak boleh crash jika pengguna memasukkan ID tugas yang tidka valid. Kemudian menampilkan pesan peringatan ang jelas di terminal. |
+| NFR-04 | Usabilty | Tersedia menu bantuan seta tampilan daftar tugas yang rapi dan mudah dibaca di terminal |
+| NFR-05 | Portability | Aplikasi dapat dijalankan menggunakan Python 3.10+ di lingkungan windows maupun linux tanpa memerlukan instalasi pustaka pihak ketiga yang rumit. |
+
+
+
