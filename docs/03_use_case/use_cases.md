@@ -56,7 +56,7 @@ Proses penyimpanan dan pemuatan data merupakan proses internal sistem yang mendu
 
 **Alternative / Exception Flow:**
 - A1. Jika file JSON belum ada, sistem membuat file kosong.
-- A2. Jika file JSON rusak atau tidak dapat dibaca, sistem menampilkan peringatan dan tidak menimpa file lama.
+- A2. Jika file JSON rusak atau tidak dapat dibaca, sistem menampilkan peringatan, tidak menimpa file lama, dan menolak setiap perubahan data (tambah, edit, tandai selesai, dan hapus) sampai file diperbaiki.
 
 ## 5. Hasil Identifikasi
 
