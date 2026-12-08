@@ -31,12 +31,12 @@ Setiap use case dipetakan dengan kebutuhan fungsional yang menjadi dasar pelaksa
 | Use Case | Kebutuhan Fungsional | Keterangan |
 |---|---|---|
 | UC-01 — Menambahkan Tugas | FR1, FR8, FR9 | Menambahkan tugas sekaligus menetapkan waktu pembuatan secara otomatis. |
-| UC-02 — Melihat Daftar Tugas | FR2, FR8 | Menampilkan seluruh informasi tugas. |
+| UC-02 — Melihat Daftar Tugas | FR2 | Menampilkan seluruh informasi tugas. |
 | UC-03 — Mengedit Tugas | FR3, FR8 | Mengubah informasi tugas yang telah tersimpan. |
 | UC-04 — Menandai Tugas Selesai | FR4, FR8 | Mengubah status penyelesaian tugas. |
 | UC-05 — Menghapus Tugas | FR5, FR8 | Menghapus tugas berdasarkan nomor tugas. |
-| UC-06 — Mencari Tugas | FR6, FR8 | Mencari tugas berdasarkan kata kunci judul. |
-| UC-07 — Memfilter Tugas | FR7, FR8 | Menyaring tugas berdasarkan status dan prioritas. |
+| UC-06 — Mencari Tugas | FR6 | Mencari tugas berdasarkan kata kunci judul. |
+| UC-07 — Memfilter Tugas | FR7 | Menyaring tugas berdasarkan status dan prioritas. |
 
 ## 4. Identifikasi Proses Pendukung Sistem
 
@@ -90,7 +90,7 @@ Hasil identifikasi ini menjadi dasar pembuatan Use Case Diagram dan penyusunan d
 6. Sistem meminta pengguna memasukkan tenggat waktu.
 7. Pengguna memasukkan tenggat waktu dengan format `YYYY-MM-DD`.
 8. Sistem memvalidasi seluruh input.
-9. Sistem menetapkan status tugas menjadi `belum selesai` dan mencatat waktu pembuatan pada atribut `created_at`.
+9. Sistem menetapkan status tugas menjadi `belum selesai` dan mencatat waktu pembuatan pada atribut `created_at` dengan format `YYYY-MM-DD HH:MM:SS`.
 10. Sistem menyimpan tugas ke file JSON.
 11. Sistem menampilkan pesan bahwa tugas berhasil ditambahkan.
 
@@ -105,7 +105,7 @@ Hasil identifikasi ini menjadi dasar pembuatan Use Case Diagram dan penyusunan d
 | Informasi | Deskripsi |
 |---|---|
 | Aktor | Pengguna (*User*) |
-| Kebutuhan Fungsional | FR2, FR8 |
+| Kebutuhan Fungsional | FR2 |
 | Tujuan | Menampilkan seluruh tugas yang tersimpan dalam aplikasi. |
 | Precondition | Aplikasi telah dijalankan. |
 | Postcondition | Daftar tugas ditampilkan kepada pengguna atau sistem menampilkan informasi bahwa daftar masih kosong. |
@@ -143,7 +143,7 @@ Hasil identifikasi ini menjadi dasar pembuatan Use Case Diagram dan penyusunan d
 11. Sistem menampilkan pesan bahwa tugas berhasil diperbarui.
 
 **Alternative / Exception Flow:**
-- A1. Jika nomor tugas tidak ditemukan, sistem menampilkan pesan kesalahan.
+- A1. Jika nomor tugas tidak valid atau tidak ditemukan, sistem menampilkan pesan kesalahan yang jelas tanpa menghentikan aplikasi.
 - A2. Jika tidak ada informasi yang diubah, sistem menampilkan pesan bahwa tidak ada perubahan yang dilakukan.
 - A3. Jika judul baru kosong, sistem menampilkan pesan kesalahan dan tidak menerapkan perubahan.
 - A4. Jika prioritas baru tidak valid, sistem menampilkan pesan kesalahan dan tidak menerapkan perubahan.
@@ -170,7 +170,7 @@ Hasil identifikasi ini menjadi dasar pembuatan Use Case Diagram dan penyusunan d
 7. Sistem menampilkan pesan bahwa tugas berhasil ditandai selesai.
 
 **Alternative / Exception Flow:**
-- A1. Jika nomor tugas tidak ditemukan, sistem menampilkan pesan kesalahan.
+- A1. Jika nomor tugas tidak valid atau tidak ditemukan, sistem menampilkan pesan kesalahan yang jelas tanpa menghentikan aplikasi.
 - A2. Jika tugas sudah berstatus `selesai`, sistem menampilkan informasi bahwa tugas tersebut telah selesai.
 - A3. Jika penyimpanan gagal, sistem menampilkan pesan bahwa perubahan status gagal disimpan dan mempertahankan data sebelumnya.
 
@@ -190,11 +190,12 @@ Hasil identifikasi ini menjadi dasar pembuatan Use Case Diagram dan penyusunan d
 3. Pengguna memasukkan nomor tugas yang ingin dihapus.
 4. Sistem mencari tugas berdasarkan nomor tersebut.
 5. Sistem menghapus tugas dari daftar.
-6. Sistem menyimpan perubahan ke file JSON.
-7. Sistem menampilkan pesan bahwa tugas berhasil dihapus.
+6. Sistem menyusun ulang nomor tugas secara berurutan mulai dari 1.
+7. Sistem menyimpan perubahan ke file JSON.
+8. Sistem menampilkan pesan bahwa tugas berhasil dihapus.
 
 **Alternative / Exception Flow:**
-- A1. Jika nomor tugas tidak ditemukan, sistem menampilkan pesan kesalahan.
+- A1. Jika nomor tugas tidak valid atau tidak ditemukan, sistem menampilkan pesan kesalahan yang jelas tanpa menghentikan aplikasi.
 - A2. Jika penyimpanan gagal, sistem menampilkan pesan bahwa penghapusan gagal disimpan dan mempertahankan data sebelumnya.
 
 ### UC-06 — Mencari Tugas
@@ -202,7 +203,7 @@ Hasil identifikasi ini menjadi dasar pembuatan Use Case Diagram dan penyusunan d
 | Informasi | Deskripsi |
 |---|---|
 | Aktor | Pengguna (*User*) |
-| Kebutuhan Fungsional | FR6, FR8 |
+| Kebutuhan Fungsional | FR6 |
 | Tujuan | Menemukan tugas berdasarkan kata kunci yang terdapat pada judul. |
 | Precondition | Aplikasi telah dijalankan. |
 | Postcondition | Sistem menampilkan tugas yang sesuai dengan kata kunci atau informasi bahwa tugas tidak ditemukan. |
@@ -212,7 +213,7 @@ Hasil identifikasi ini menjadi dasar pembuatan Use Case Diagram dan penyusunan d
 2. Sistem meminta pengguna memasukkan kata kunci pencarian.
 3. Pengguna memasukkan kata kunci.
 4. Sistem mencari kata kunci pada seluruh judul tugas tanpa membedakan huruf besar dan kecil serta dapat mencocokkan sebagian kata.
-5. Sistem menampilkan daftar tugas yang sesuai dengan kata kunci.
+5. Sistem menampilkan daftar tugas yang sesuai dengan kata kunci, dengan nomor tugas yang sama seperti pada daftar lengkap.
 
 **Alternative / Exception Flow:**
 - A1. Jika belum ada tugas yang tersimpan, sistem menampilkan pesan bahwa daftar tugas masih kosong.
@@ -223,7 +224,7 @@ Hasil identifikasi ini menjadi dasar pembuatan Use Case Diagram dan penyusunan d
 | Informasi | Deskripsi |
 |---|---|
 | Aktor | Pengguna (*User*) |
-| Kebutuhan Fungsional | FR7, FR8 |
+| Kebutuhan Fungsional | FR7 |
 | Tujuan | Menyaring daftar tugas berdasarkan status dan prioritas. |
 | Precondition | Aplikasi telah dijalankan. |
 | Postcondition | Sistem menampilkan daftar tugas yang sesuai dengan kriteria filter atau informasi bahwa tidak ada tugas yang cocok. |
@@ -231,10 +232,10 @@ Hasil identifikasi ini menjadi dasar pembuatan Use Case Diagram dan penyusunan d
 **Main Flow:**
 1. Pengguna memilih perintah untuk memfilter tugas.
 2. Sistem meminta pengguna menentukan kriteria filter.
-3. Pengguna memilih filter berdasarkan status, prioritas, atau keduanya.
+3. Pengguna memilih filter berdasarkan status (`belum selesai` atau `selesai`), prioritas (`rendah`, `sedang`, atau `tinggi`), atau keduanya.
 4. Sistem memvalidasi nilai filter yang dimasukkan.
 5. Sistem menyaring daftar tugas berdasarkan kriteria yang dipilih. Jika status dan prioritas dipilih bersamaan, tugas harus memenuhi keduanya.
-6. Sistem menampilkan daftar tugas yang sesuai dengan kriteria filter.
+6. Sistem menampilkan daftar tugas yang sesuai dengan kriteria filter, dengan nomor tugas yang sama seperti pada daftar lengkap.
 
 **Alternative / Exception Flow:**
 - A1. Jika status yang dimasukkan tidak valid, sistem menolak nilai filter, menampilkan pesan kesalahan, dan proses berakhir.
