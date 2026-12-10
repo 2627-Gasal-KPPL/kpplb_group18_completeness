@@ -2,7 +2,7 @@
 
 import shlex
 
-from mylist import formatter
+from mylist import formatter, storage
 from mylist.commands import AppState, handle_exit, handle_help
 from mylist.errors import MyListError, StorageError, ValidationError
 
@@ -57,8 +57,11 @@ def handle_errors(exc: BaseException) -> None:
 def run() -> int:
     """Menjalankan loop interaktif `mylist> ` dan mengembalikan exit code."""
     state = AppState()
-    # TODO (issue penyimpanan): muat data via storage.load_tasks();
-    # jika StorageError -> tampilkan [WARNING] dan set state.storage_ok = False.
+    try:
+        state.tasks = storage.load_tasks()
+    except StorageError as exc:
+        state.storage_ok = False
+        handle_errors(exc)
 
     print("Selamat datang di MyList.CLI. Ketik 'help' untuk melihat daftar perintah.")
     while True:
