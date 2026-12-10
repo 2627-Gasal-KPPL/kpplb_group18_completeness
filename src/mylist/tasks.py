@@ -1,0 +1,32 @@
+"""Modul logika inti pengelolaan daftar tugas (tanpa I/O terminal/file)."""
+
+from datetime import datetime
+
+from mylist.validators import validate_due_date, validate_priority, validate_title
+
+
+def _now_timestamp() -> str:
+    """Mengembalikan waktu saat ini berformat YYYY-MM-DD HH:MM:SS."""
+    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+def add_task(
+    tasks: list[dict[str, str]],
+    title: str,
+    priority: str,
+    due_date: str,
+) -> dict[str, str]:
+    """Memvalidasi input, membuat tugas baru, dan menambahkannya ke akhir daftar."""
+    clean_title = validate_title(title)
+    clean_priority = validate_priority(priority)
+    clean_due_date = validate_due_date(due_date)
+
+    new_task: dict[str, str] = {
+        "title": clean_title,
+        "priority": clean_priority,
+        "due_date": clean_due_date,
+        "status": "belum selesai",
+        "created_at": _now_timestamp(),
+    }
+    tasks.append(new_task)
+    return new_task
