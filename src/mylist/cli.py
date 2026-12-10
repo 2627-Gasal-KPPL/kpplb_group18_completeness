@@ -3,7 +3,7 @@
 import shlex
 
 from mylist import formatter, storage
-from mylist.commands import AppState, handle_exit, handle_help
+from mylist.commands import AppState, handle_add, handle_exit, handle_help
 from mylist.errors import MyListError, StorageError, ValidationError
 
 PROMPT = "mylist> "
@@ -12,6 +12,7 @@ PROMPT = "mylist> "
 # Perintah fitur (add, list/ls, edit, done, delete/del/rm, search/find, filter)
 # didaftarkan di sini saat handler-nya diimplementasikan.
 COMMANDS = {
+    "add": handle_add,
     "help": handle_help, "?": handle_help,
     "exit": handle_exit, "quit": handle_exit,
 }
