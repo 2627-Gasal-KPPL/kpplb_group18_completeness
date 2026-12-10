@@ -110,6 +110,17 @@ def handle_add(args: list[str], state: AppState) -> None:
     )
 
 
+def handle_list(args: list[str], state: AppState) -> None:
+    """list / ls - menampilkan seluruh daftar tugas sesuai isi penyimpanan."""
+    if args:
+        raise ValidationError("Perintah 'list' tidak menerima argumen.")
+
+    state.tasks = storage.load_tasks()
+    state.storage_ok = True
+    rows = tasks.list_tasks(state.tasks)
+    print(formatter.format_tasks_table(rows))
+
+
 def handle_help(args: list[str], state: AppState) -> None:
     """help [nama_perintah] - mencetak daftar perintah atau detail satu perintah."""
     if len(args) > 1:

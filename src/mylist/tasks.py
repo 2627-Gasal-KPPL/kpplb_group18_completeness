@@ -30,3 +30,8 @@ def add_task(
     }
     tasks.append(new_task)
     return new_task
+
+
+def list_tasks(tasks: list[dict[str, str]]) -> list[tuple[int, dict[str, str]]]:
+    """Mengembalikan daftar tugas berpasangan dengan nomor urut mulai dari 1."""
+    return [(index, task) for index, task in enumerate(tasks, start=1)]
