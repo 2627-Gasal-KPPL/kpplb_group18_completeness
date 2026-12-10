@@ -10,7 +10,7 @@ ditambahkan pada issue implementasi fitur masing-masing.
 
 from dataclasses import dataclass, field
 
-from mylist import formatter
+from mylist import formatter, storage
 from mylist.errors import ValidationError
 
 
@@ -20,6 +20,14 @@ class AppState:
 
     tasks: list[dict] = field(default_factory=list)
     storage_ok: bool = True
+
+
+def ensure_storage_ready(state: AppState) -> None:
+    """Memastikan storage siap dipakai; mencoba muat ulang jika sebelumnya gagal."""
+    if state.storage_ok:
+        return
+    state.tasks = storage.load_tasks()
+    state.storage_ok = True
 
 
 def handle_help(args: list[str], state: AppState) -> None:
