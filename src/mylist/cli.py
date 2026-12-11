@@ -3,7 +3,14 @@
 import shlex
 
 from mylist import formatter, storage
-from mylist.commands import AppState, handle_add, handle_exit, handle_help, handle_list
+from mylist.commands import (
+    AppState,
+    handle_add,
+    handle_edit,
+    handle_exit,
+    handle_help,
+    handle_list,
+)
 from mylist.errors import MyListError, StorageError, ValidationError
 
 PROMPT = "mylist> "
@@ -14,6 +21,7 @@ PROMPT = "mylist> "
 COMMANDS = {
     "add": handle_add,
     "list": handle_list, "ls": handle_list,
+    "edit": handle_edit,
     "help": handle_help, "?": handle_help,
     "exit": handle_exit, "quit": handle_exit,
 }

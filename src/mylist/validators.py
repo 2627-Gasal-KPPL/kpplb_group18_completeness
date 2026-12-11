@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from mylist.errors import ValidationError
+from mylist.errors import TaskNotFoundError, ValidationError
 
 VALID_PRIORITIES: tuple[str, ...] = ("rendah", "sedang", "tinggi")
 
@@ -40,3 +40,18 @@ def validate_due_date(value: str) -> str:
             "Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD."
         )
     return cleaned
+
+
+def validate_task_number(raw: str, total: int) -> int:
+    """Memvalidasi nomor tugas sebagai bilangan bulat positif dalam rentang 1..total."""
+    cleaned = raw.strip()
+    try:
+        number = int(cleaned)
+    except ValueError as exc:
+        raise ValidationError("Nomor tugas harus berupa bilangan bulat positif.") from exc
+
+    if number < 1:
+        raise ValidationError("Nomor tugas harus berupa bilangan bulat positif.")
+    if number > total:
+        raise TaskNotFoundError(number)
+    return number
