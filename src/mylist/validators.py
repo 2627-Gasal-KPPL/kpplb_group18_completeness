@@ -41,6 +41,12 @@ def validate_due_date(value: str) -> str:
         )
     return cleaned
 
+def validate_keyword(keyword: str) -> str:
+    """Memastikan kata kunci tidak kosong; mengembalikan kata kunci tanpa spasi tepi."""
+    keyword = keyword.strip()
+    if not keyword:
+        raise ValidationError("Kata kunci pencarian tidak boleh kosong.")
+    return keyword
 
 def validate_task_number(raw: str, total: int) -> int:
     """Mengonversi nomor tugas ke int dan memastikan 1 <= nomor <= total."""

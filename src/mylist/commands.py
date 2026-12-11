@@ -4,7 +4,8 @@ from dataclasses import dataclass, field
 from mylist import formatter, storage, tasks
 from mylist.errors import ValidationError
 
-from mylist.validators import validate_task_number
+from mylist.validators import validate_keyword, validate_task_number
+
 
 
 @dataclass
@@ -109,7 +110,7 @@ def handle_list(args: list[str], state: AppState) -> None:
 
     state.tasks = storage.load_tasks()
     state.storage_ok = True
-    rows = tasks.list_tasks(state.tasks)
+    rows = tasks.get_all_tasks(state.tasks)
     print(formatter.format_tasks_table(rows))
 
 
@@ -127,6 +128,24 @@ def handle_exit(args: list[str], state: AppState) -> int:
     print("Terima kasih telah menggunakan MyList.CLI. Sampai jumpa!")
     return 0
 
+def handle_search(args: list[str], state: AppState) -> None:
+    """search "<kata_kunci>" - mencari tugas berdasarkan judul (alias: find)."""
+    if len(args) != 1:
+        raise ValidationError(
+            'Format: search "<kata_kunci>". Kata kunci lebih dari satu kata wajib diapit tanda kutip ganda.'
+        )
+    keyword = validate_keyword(args[0])
+    ensure_storage_ready(state)
+
+    if not state.tasks:
+        print(formatter.msg_info("Daftar tugas masih kosong."))
+        return
+
+    rows = tasks.search_tasks(state.tasks, keyword)
+    if not rows:
+        print(formatter.msg_info(f'Tugas dengan kata kunci "{keyword}" tidak ditemukan.'))
+        return
+    print(formatter.format_tasks_table(rows))
 FORCE_FLAGS = ("--force", "-f")
 
 
