@@ -35,3 +35,11 @@ def add_task(
 def list_tasks(tasks: list[dict[str, str]]) -> list[tuple[int, dict[str, str]]]:
     """Mengembalikan daftar tugas berpasangan dengan nomor urut mulai dari 1."""
     return [(index, task) for index, task in enumerate(tasks, start=1)]
+
+def delete_task(tasks: list[dict], number: int) -> dict:
+    """Menghapus tugas pada indeks nomor - 1 dan mengembalikan tugas yang dihapus.
+
+    Nomor tugas lain otomatis tersusun ulang karena nomor dihitung dari indeks.
+    """
+    return tasks.pop(number - 1)
+
