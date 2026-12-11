@@ -3,25 +3,18 @@
 import shlex
 
 from mylist import formatter, storage
-from mylist.commands import (
-    AppState,
-    handle_add,
-    handle_edit,
-    handle_exit,
-    handle_help,
-    handle_list,
-)
+from mylist.commands import AppState, handle_add, handle_edit, handle_exit, handle_help, handle_list, handle_search, handle_delete
 from mylist.errors import MyListError, StorageError, ValidationError
 
 PROMPT = "mylist> "
 
-# Mapping perintah dan alias -> handler.
-# Perintah fitur (add, list/ls, edit, done, delete/del/rm, search/find, filter)
-# didaftarkan di sini saat handler-nya diimplementasikan.
+
 COMMANDS = {
     "add": handle_add,
     "list": handle_list, "ls": handle_list,
     "edit": handle_edit,
+    "search": handle_search, "find": handle_search,
+    "delete": handle_delete, "del": handle_delete, "rm": handle_delete,
     "help": handle_help, "?": handle_help,
     "exit": handle_exit, "quit": handle_exit,
 }

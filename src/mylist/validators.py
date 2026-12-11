@@ -41,15 +41,19 @@ def validate_due_date(value: str) -> str:
         )
     return cleaned
 
+def validate_keyword(keyword: str) -> str:
+    """Memastikan kata kunci tidak kosong; mengembalikan kata kunci tanpa spasi tepi."""
+    keyword = keyword.strip()
+    if not keyword:
+        raise ValidationError("Kata kunci pencarian tidak boleh kosong.")
+    return keyword
 
 def validate_task_number(raw: str, total: int) -> int:
-    """Memvalidasi nomor tugas sebagai bilangan bulat positif dalam rentang 1..total."""
-    cleaned = raw.strip()
+    """Mengonversi nomor tugas ke int dan memastikan 1 <= nomor <= total."""
     try:
-        number = int(cleaned)
-    except ValueError as exc:
-        raise ValidationError("Nomor tugas harus berupa bilangan bulat positif.") from exc
-
+        number = int(raw)
+    except ValueError:
+        raise ValidationError("Nomor tugas harus berupa bilangan bulat positif.")
     if number < 1:
         raise ValidationError("Nomor tugas harus berupa bilangan bulat positif.")
     if number > total:
