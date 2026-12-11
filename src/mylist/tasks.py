@@ -44,3 +44,11 @@ def search_tasks(tasks: list[dict], keyword: str) -> list[tuple[int, dict]]:
     needle = keyword.casefold()
     return [(number, task) for number, task in get_all_tasks(tasks)
             if needle in task["title"].casefold()]
+
+def delete_task(tasks: list[dict], number: int) -> dict:
+    """Menghapus tugas pada indeks nomor - 1 dan mengembalikan tugas yang dihapus.
+
+    Nomor tugas lain otomatis tersusun ulang karena nomor dihitung dari indeks.
+    """
+    return tasks.pop(number - 1)
+

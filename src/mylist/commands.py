@@ -1,20 +1,11 @@
-"""Handler untuk setiap perintah CLI.
-
-Setiap handler memiliki signature seragam:
-    handle_xxx(args: list[str], state: AppState) -> int | None
-Handler yang mengembalikan int (exit code) memberi sinyal agar loop berhenti.
-
-Handler perintah add, list, edit, done, delete, search, dan filter
-ditambahkan pada issue implementasi fitur masing-masing.
-"""
-
 import copy
 from dataclasses import dataclass, field
 
 from mylist import formatter, storage, tasks
 from mylist.errors import ValidationError
 
-from mylist.validators import validate_keyword
+from mylist.validators import validate_keyword, validate_task_number
+
 
 
 @dataclass
@@ -155,3 +146,49 @@ def handle_search(args: list[str], state: AppState) -> None:
         print(formatter.msg_info(f'Tugas dengan kata kunci "{keyword}" tidak ditemukan.'))
         return
     print(formatter.format_tasks_table(rows))
+FORCE_FLAGS = ("--force", "-f")
+
+
+def handle_delete(args: list[str], state: AppState) -> None:
+    """delete <nomor> [--force] - menghapus tugas berdasarkan nomor (alias: del, rm)."""
+    ensure_storage_ready(state)
+
+    force = False
+    positional: list[str] = []
+    for arg in args:
+        if arg.lower() in FORCE_FLAGS:
+            force = True
+        elif arg.startswith("-") and not arg.lstrip("-").isdigit():
+            raise ValidationError(f"Opsi '{arg}' tidak dikenal. Format: delete <nomor> [--force]")
+        else:
+            positional.append(arg)
+    if len(positional) != 1:
+        raise ValidationError("Format: delete <nomor> [--force]")
+
+    number = validate_task_number(positional[0], len(state.tasks))
+    title = state.tasks[number - 1]["title"]
+
+    if not force and not _confirm(f'Apakah Anda yakin ingin menghapus tugas "{title}"? (y/n): '):
+        print(formatter.msg_info("Penghapusan tugas dibatalkan."))
+        return
+
+    working = copy.deepcopy(state.tasks)   
+    tasks.delete_task(working, number)
+    storage.save_tasks(working)            
+    state.tasks = working
+    print(formatter.msg_ok(f"Tugas nomor {number} berhasil dihapus."))
+
+
+def _confirm(prompt_text: str) -> bool:
+    """Menanyakan y/n sampai jawabannya valid. EOF (Ctrl+D/Ctrl+Z) dianggap 'tidak'."""
+    while True:
+        try:
+            answer = input(prompt_text).strip().lower()
+        except EOFError:
+            print()
+            return False
+        if answer in ("y", "ya"):
+            return True
+        if answer in ("n", "tidak"):
+            return False
+        print(formatter.msg_error("Jawab dengan 'y' atau 'n'."))
