@@ -63,7 +63,7 @@ HELP_ENTRIES: list[tuple[str, list[str], str, str]] = [
      'add "<judul>" --priority <rendah|sedang|tinggi> --due <YYYY-MM-DD>'),
     ("list", ["ls"], "Menampilkan seluruh daftar tugas", "list"),
     ("edit", [], "Mengubah judul, prioritas, atau tenggat tugas",
-     'edit <nomor> [--title "<judul_baru>"] [--priority <prioritas>] [--due <YYYY-MM-DD>]'),
+     'edit <nomor> "<judul_baru>" | edit <nomor> [--title "<judul_baru>"] [--priority <prioritas>] [--due <YYYY-MM-DD>]'),
     ("done", [], "Menandai tugas sebagai selesai", "done <nomor>"),
     ("delete", ["del", "rm"], "Menghapus tugas dari daftar", "delete <nomor> [--force]"),
     ("search", ["find"], "Mencari tugas berdasarkan kata kunci judul", 'search "<kata_kunci>"'),

@@ -1,12 +1,10 @@
 import copy
 from dataclasses import dataclass, field
 
-from mylist import formatter, storage, tasks
+from mylist import formatter, storage, tasks, validators
 from mylist.errors import ValidationError
 
 from mylist.validators import validate_keyword, validate_task_number
-
-
 
 @dataclass
 class AppState:
@@ -112,6 +110,60 @@ def handle_list(args: list[str], state: AppState) -> None:
     state.storage_ok = True
     rows = tasks.get_all_tasks(state.tasks)
     print(formatter.format_tasks_table(rows))
+
+
+def handle_edit(args: list[str], state: AppState) -> None:
+    """edit <nomor> "<judul_baru>" - mengubah judul (atau prioritas/tenggat) tugas."""
+    ensure_storage_ready(state)
+
+    spec = {
+        "--title": ("title", True),
+        "-t": ("title", True),
+        "--priority": ("priority", True),
+        "-p": ("priority", True),
+        "--due": ("due", True),
+        "-d": ("due", True),
+    }
+    positional, flags = _parse_flags(args, spec)
+    if not positional:
+        raise ValidationError(
+            'Nomor tugas wajib diisi. Format: edit <nomor> "<judul_baru>"'
+        )
+    if len(positional) > 2:
+        raise ValidationError(
+            'Terlalu banyak argumen. Apit judul yang mengandung spasi dengan tanda kutip ganda (").'
+        )
+
+    number = validators.validate_task_number(positional[0], len(state.tasks))
+
+    if len(positional) == 2 and "title" in flags:
+        raise ValidationError(
+            "Judul cukup diberikan sekali, baik sebagai argumen maupun melalui --title (-t)."
+        )
+
+    title: str | None = (
+        positional[1]
+        if len(positional) == 2
+        else (str(flags["title"]) if "title" in flags else None)
+    )
+    priority: str | None = str(flags["priority"]) if "priority" in flags else None
+    due_date: str | None = str(flags["due"]) if "due" in flags else None
+
+    working = copy.deepcopy(state.tasks)
+    updated = tasks.edit_task(
+        working,
+        number,
+        title=title,
+        priority=priority,
+        due_date=due_date,
+    )
+    storage.save_tasks(working)
+    state.tasks = working
+    print(
+        formatter.msg_ok(
+            f'Tugas nomor {number} berhasil diperbarui: "{updated["title"]}"'
+        )
+    )
 
 
 def handle_help(args: list[str], state: AppState) -> None:

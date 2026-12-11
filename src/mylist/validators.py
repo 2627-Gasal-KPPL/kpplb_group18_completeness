@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from mylist.errors import ValidationError, TaskNotFoundError
+from mylist.errors import TaskNotFoundError, ValidationError
 
 VALID_PRIORITIES: tuple[str, ...] = ("rendah", "sedang", "tinggi")
 
