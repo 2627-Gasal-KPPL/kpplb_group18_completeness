@@ -40,3 +40,10 @@ def validate_due_date(value: str) -> str:
             "Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD."
         )
     return cleaned
+
+def validate_keyword(keyword: str) -> str:
+    """Memastikan kata kunci tidak kosong; mengembalikan kata kunci tanpa spasi tepi."""
+    keyword = keyword.strip()
+    if not keyword:
+        raise ValidationError("Kata kunci pencarian tidak boleh kosong.")
+    return keyword

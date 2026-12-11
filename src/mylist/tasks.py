@@ -32,6 +32,15 @@ def add_task(
     return new_task
 
 
-def list_tasks(tasks: list[dict[str, str]]) -> list[tuple[int, dict[str, str]]]:
+def get_all_tasks(tasks: list[dict[str, str]]) -> list[tuple[int, dict[str, str]]]:
     """Mengembalikan daftar tugas berpasangan dengan nomor urut mulai dari 1."""
     return [(index, task) for index, task in enumerate(tasks, start=1)]
+
+def search_tasks(tasks: list[dict], keyword: str) -> list[tuple[int, dict]]:
+    """Mencari tugas yang judulnya mengandung keyword (case-insensitive, substring).
+
+    Nomor yang dikembalikan adalah nomor asli tugas pada daftar lengkap.
+    """
+    needle = keyword.casefold()
+    return [(number, task) for number, task in get_all_tasks(tasks)
+            if needle in task["title"].casefold()]
