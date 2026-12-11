@@ -175,6 +175,36 @@ def handle_edit(args: list[str], state: AppState) -> None:
     )
 
 
+def handle_done(args: list[str], state: AppState) -> None:
+    """done <nomor> - menandai tugas sebagai selesai."""
+    ensure_storage_ready(state)
+
+    if not args:
+        raise ValidationError("Nomor tugas wajib diisi. Format: done <nomor>")
+    if len(args) > 1:
+        raise ValidationError("Terlalu banyak argumen. Format: done <nomor>")
+
+    number = validators.validate_task_number(args[0], len(state.tasks))
+
+    working = copy.deepcopy(state.tasks)
+    changed = tasks.mark_done(working, number)
+    if changed:
+        storage.save_tasks(working)
+        state.tasks = working
+        print(
+            formatter.msg_ok(
+                f'Tugas nomor {number} ("{working[number - 1]["title"]}") '
+                "ditandai sebagai selesai."
+            )
+        )
+    else:
+        print(
+            formatter.msg_info(
+                f"Tugas nomor {number} sudah berstatus selesai."
+            )
+        )
+
+
 def handle_help(args: list[str], state: AppState) -> None:
     """help [nama_perintah] - mencetak daftar perintah atau detail satu perintah."""
     if len(args) > 1:

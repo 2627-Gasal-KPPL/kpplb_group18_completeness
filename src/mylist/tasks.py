@@ -65,3 +65,16 @@ def edit_task(
     task = tasks[number - 1]
     task.update(updates)
     return task
+
+
+def mark_done(tasks: list[dict[str, str]], number: int) -> bool:
+    """Menandai tugas sebagai selesai dan mengembalikan apakah status berubah."""
+    if number < 1 or number > len(tasks):
+        raise TaskNotFoundError(number)
+
+    task = tasks[number - 1]
+    if task["status"] == "selesai":
+        return False
+
+    task["status"] = "selesai"
+    return True

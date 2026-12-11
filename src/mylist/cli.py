@@ -6,6 +6,7 @@ from mylist import formatter, storage
 from mylist.commands import (
     AppState,
     handle_add,
+    handle_done,
     handle_edit,
     handle_exit,
     handle_help,
@@ -22,6 +23,7 @@ COMMANDS = {
     "add": handle_add,
     "list": handle_list, "ls": handle_list,
     "edit": handle_edit,
+    "done": handle_done,
     "help": handle_help, "?": handle_help,
     "exit": handle_exit, "quit": handle_exit,
 }
