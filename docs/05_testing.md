@@ -34,36 +34,36 @@ Awalan `[D0]` / `[D1]` pada kolom Input menunjukkan data awal yang dipakai sebel
 | TC-EDIT-06 | FR3 | [D1] `edit 1 -p darurat` | `[ERROR] Prioritas tidak valid. Gunakan: rendah, sedang, atau tinggi.` | Output `[ERROR] Prioritas tidak valid. Gunakan: rendah, sedang, atau tinggi.`| Pass|
 | TC-EDIT-07 | FR3 | [D1] `edit 1 -d 2026-02-30` | `[ERROR]` tenggat tidak valid; tenggat lama tetap | Output `[ERROR] Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD.`| Pass|
 | TC-DONE-01 | FR4 | [D1] `done 1` | `[OK] Tugas nomor 1 ("Kerjakan laporan KPPL") ditandai sebagai selesai.`; status menjadi `selesai` | Output sesuai expected | Pass|
-| TC-DONE-02 | FR4 | [D1] `done 2` | `[INFO] Tugas nomor 2 sudah berstatus selesai.` | | |
-| TC-DONE-03 | FR4 | [D1] `done 99` | `[ERROR] Tugas dengan nomor 99 tidak ditemukan.` | | |
-| TC-DONE-04 | FR4 | [D1] `done` dan `done abc` | `[ERROR]` nomor tidak diberikan / bukan bilangan bulat positif | | |
-| TC-DEL-01 | FR5 | [D1] `delete 2`, jawab `y` | Konfirmasi `Apakah Anda yakin ingin menghapus tugas "Beli buku catatan"? (y/n):`, lalu `[OK] Tugas nomor 2 berhasil dihapus.` | | |
-| TC-DEL-02 | FR5 | [D1] `delete 2 --force` | `[OK] Tugas nomor 2 berhasil dihapus.` tanpa konfirmasi | | |
-| TC-DEL-03 | FR5 | [D1] `delete 1 -f`, lalu `list` | Tugas 1 terhapus; tugas lama nomor 2 dan 3 menjadi nomor 1 dan 2 | | |
-| TC-DEL-04 | FR5 | [D1] `rm 2 -f` dan `del 3 -f` | Alias `rm` dan `del` berfungsi sama dengan `delete` | | |
-| TC-DEL-05 | FR5 | [D1] `delete 1`, jawab `n` | Penghapusan dibatalkan; 3 tugas tetap ada | | |
-| TC-DEL-06 | FR5 | [D1] `delete 99` | `[ERROR] Tugas dengan nomor 99 tidak ditemukan.` | | |
-| TC-DEL-07 | FR5 | [D1] `delete` dan `delete 0` | `[ERROR]`; data tidak berubah | | |
-| TC-SRC-01 | FR6 | [D1] `search "laporan"` | Tabel berisi tugas nomor 1 saja | | |
-| TC-SRC-02 | FR6 | [D1] `search "LAPORAN"` | Hasil sama dengan TC-SRC-01 (tidak membedakan huruf besar-kecil) | | |
-| TC-SRC-03 | FR6 | [D1] `find "lapor"` | Pencocokan sebagian kata berhasil; alias `find` berfungsi | | |
-| TC-SRC-04 | FR6 | [D1] `search "presentasi"` | Tabel menampilkan nomor asli 3, bukan 1 | | |
-| TC-SRC-05 | FR6 | [D1] `search "olahraga"` | `[INFO] Tugas dengan kata kunci "olahraga" tidak ditemukan.` | | |
-| TC-SRC-06 | FR6 | [D1] `search ""` | `[ERROR] Kata kunci pencarian tidak boleh kosong.` | | |
-| TC-FLT-01 | FR7 | [D1] `filter --status selesai` | Hanya tugas nomor 2 | | |
-| TC-FLT-02 | FR7 | [D1] `filter --priority tinggi` | Tugas nomor 1 dan 3 | | |
-| TC-FLT-03 | FR7 | [D1] `filter --status "belum selesai" --priority tinggi` | Tugas nomor 1 dan 3 (kondisi AND), nomor asli dipertahankan | | |
-| TC-FLT-04 | FR7 | [D1] `filter --status aktif` | `[ERROR] Status tidak valid. Gunakan: "belum selesai" atau "selesai".` | | |
-| TC-FLT-05 | FR7 | [D1] `filter` | `[ERROR]` minimal satu flag filter wajib diberikan | | |
-| TC-FLT-06 | FR7 | [D1] `filter --status selesai --priority tinggi` | `[INFO]` tidak ada tugas yang cocok | | |
-| TC-STO-01 | FR8 | File `data/tasks.json` belum ada; jalankan aplikasi, lalu `list` | File dibuat otomatis berisi `[]`; `[INFO] Daftar tugas masih kosong.` | | |
-| TC-STO-02 | FR8 | [D0] `add "Tugas A" -p sedang -d 2026-12-20`, `exit`, jalankan ulang, `list` | Tugas A masih ada (data persisten) | | |
-| TC-STO-03 | FR8 | [D1] `edit 1 -t "Judul baru"`, buka `data/tasks.json` | File langsung berisi judul baru tanpa menunggu `exit` | | |
-| TC-STO-04 | FR8 | [D1] `done 1`, `delete 3 -f`, buka `data/tasks.json` | Tugas 1 berstatus `selesai`; tugas 3 sudah tidak ada | | |
-| TC-STO-05 | FR8 | [D0] `add "Tugas A" -p sedang -d 2026-12-20`, buka `data/tasks.json` | JSON array berindentasi 2 spasi; tiap objek punya 5 atribut (`title`, `priority`, `due_date`, `status`, `created_at`) | | |
-| TC-STO-06 | FR8 | File berisi `{rusak`; jalankan aplikasi, lalu `list` | `[WARNING]` file rusak; aplikasi tidak crash; file lama tidak ditimpa | | |
-| TC-STO-07 | FR8 | File rusak seperti TC-STO-06; `add "Tugas A" -p sedang -d 2026-12-20` | Perubahan ditolak dengan `[WARNING]`; file rusak tidak berubah | | |
-| TC-STO-08 | FR9 | [D0] Tambah tugas, buka `data/tasks.json` | `created_at` berformat `YYYY-MM-DD HH:MM:SS` sesuai waktu penambahan dan tidak bisa diubah lewat `edit` | | |
+| TC-DONE-02 | FR4 | [D1] `done 2` | `[INFO] Tugas nomor 2 sudah berstatus selesai.` | Output sesuai expected | Pass |
+| TC-DONE-03 | FR4 | [D1] `done 99` | `[ERROR] Tugas dengan nomor 99 tidak ditemukan.` | Output sesuai expected | pass |
+| TC-DONE-04 | FR4 | [D1] `done` dan `done abc` | `[ERROR]` nomor tidak diberikan / bukan bilangan bulat positif | [ERROR] Nomor tugas harus berupa bilangan bulat positif. | Pass |
+| TC-DEL-01 | FR5 | [D1] `delete 2`, jawab `y` | Konfirmasi `Apakah Anda yakin ingin menghapus tugas "Beli buku catatan"? (y/n):`, lalu `[OK] Tugas nomor 2 berhasil dihapus.` |Output `[OK] Tugas nomor 2 berhasil dihapus.` dan tugas nomor 2 menghilang dari `list`  | Pass | 
+| TC-DEL-02 | FR5 | [D1] `delete 2 --force` | `[OK] Tugas nomor 2 berhasil dihapus.` tanpa konfirmasi | Output sesuai expected dan tugas nomor 2 menghilang dari `list`  | Pass |
+| TC-DEL-03 | FR5 | [D1] `delete 1 -f`, lalu `list` | Tugas 1 terhapus; tugas lama nomor 2 dan 3 menjadi nomor 1 dan 2 | `[OK] Tugas nomor 1 berhasil dihapus.` urutan nomor tugas naik | pass |
+| TC-DEL-04 | FR5 | [D1] `rm 2 -f` dan `del 3 -f` | Alias `rm` dan `del` berfungsi sama dengan `delete` | tugas 2 dan 3 terhapus sama seperti ketika menggunakan `delete` | Pass |
+| TC-DEL-05 | FR5 | [D1] `delete 1`, jawab `n` | Penghapusan dibatalkan; 3 tugas tetap ada | Output seperti expected | Pass |
+| TC-DEL-06 | FR5 | [D1] `delete 99` | `[ERROR] Tugas dengan nomor 99 tidak ditemukan.` | Output sesuai expected | Pass |
+| TC-DEL-07 | FR5 | [D1] `delete` dan `delete 0` | `[ERROR]`; data tidak berubah | `delete` memberi output `[ERROR] Format: delete <nomor> [--force]` sementara `delete 0` memberi output `[ERROR] Nomor tugas harus berupa bilangan bulat positif.`. Data tidak berubah | Pass |
+| TC-SRC-01 | FR6 | [D1] `search "laporan"` | Tabel berisi tugas nomor 1 saja | Tabel berisi tugas nomor 1 yaitu "laporan" | Pass |
+| TC-SRC-02 | FR6 | [D1] `search "LAPORAN"` | Hasil sama dengan TC-SRC-01 (tidak membedakan huruf besar-kecil) | hasil sama seperti TC-SRC-01 | Pass |
+| TC-SRC-03 | FR6 | [D1] `find "lapor"` | Pencocokan sebagian kata berhasil; alias `find` berfungsi | Pencocokan sebagian kata berhasil. `find` berfungsi sama seperti `search` | Pass |
+| TC-SRC-04 | FR6 | [D1] `search "presentasi"` | Tabel menampilkan nomor asli 3, bukan 1 | Tabel menampilkan nomor asli tugas | Pass |
+| TC-SRC-05 | FR6 | [D1] `search "olahraga"` | `[INFO] Tugas dengan kata kunci "olahraga" tidak ditemukan.` | Output menampilkan `[INFO] Tugas dengan kata kunci "olahraga" tidak ditemukan.` | Pass |
+| TC-SRC-06 | FR6 | [D1] `search ""` | `[ERROR] Kata kunci pencarian tidak boleh kosong.` | Output sama seperti expected | Pass |
+| TC-FLT-01 | FR7 | [D1] `filter --status selesai` | Hanya tugas nomor 2 | Perintah `filter` tidak dapat ditemukan karena tidak ada fungsi yang berkaitan | Fail |
+| TC-FLT-02 | FR7 | [D1] `filter --priority tinggi` | Tugas nomor 1 dan 3 |Perintah `filter` tidak dapat ditemukan karena tidak ada fungsi yang berkaitan | Fail |
+| TC-FLT-03 | FR7 | [D1] `filter --status "belum selesai" --priority tinggi` | Tugas nomor 1 dan 3 (kondisi AND), nomor asli dipertahankan |Perintah `filter` tidak dapat ditemukan karena tidak ada fungsi yang berkaitan | Fail |
+| TC-FLT-04 | FR7 | [D1] `filter --status aktif` | `[ERROR] Status tidak valid. Gunakan: "belum selesai" atau "selesai".` |Perintah `filter` tidak dapat ditemukan karena tidak ada fungsi yang berkaitan | Fail |
+| TC-FLT-05 | FR7 | [D1] `filter` | `[ERROR]` minimal satu flag filter wajib diberikan |Perintah `filter` tidak dapat ditemukan karena tidak ada fungsi yang berkaitan | Fail |
+| TC-FLT-06 | FR7 | [D1] `filter --status selesai --priority tinggi` | `[INFO]` tidak ada tugas yang cocok |Perintah `filter` tidak dapat ditemukan karena tidak ada fungsi yang berkaitan | Fail |
+| TC-STO-01 | FR8 | File `data/tasks.json` belum ada; jalankan aplikasi, lalu `list` | File dibuat otomatis berisi `[]`; `[INFO] Daftar tugas masih kosong.` | File `data/tasks.json` hanya berisi array kosong dan terminal menampilkan  `[INFO] Daftar tugas masih kosong.` | Pass |
+| TC-STO-02 | FR8 | [D0] `add "Tugas A" -p sedang -d 2026-12-20`, `exit`, jalankan ulang, `list` | Tugas A masih ada (data persisten) | Data tugas masih ada | Pass |
+| TC-STO-03 | FR8 | [D1] `edit 1 -t "Judul baru"`, buka `data/tasks.json` | File langsung berisi judul baru tanpa menunggu `exit` | Judul tugas langsung digantikan dengan yang baru | Pass |
+| TC-STO-04 | FR8 | [D1] `done 1`, `delete 3 -f`, buka `data/tasks.json` | Tugas 1 berstatus `selesai`; tugas 3 sudah tidak ada | Tugas 1 berganti status menjadi `selesai` dan tugas 3 tidak ada di file `data/tasks.json` | Pass |
+| TC-STO-05 | FR8 | [D0] `add "Tugas A" -p sedang -d 2026-12-20`, buka `data/tasks.json` | JSON array berindentasi 2 spasi; tiap objek punya 5 atribut (`title`, `priority`, `due_date`, `status`, `created_at`) | isi file `data/tasks.json` menunjukkan JSON array indentasi 2 spasi dan tiap objek punya 5 atribut | Pass |
+| TC-STO-06 | FR8 | File berisi `{rusak`; jalankan aplikasi, lalu `list` | `[WARNING]` file rusak; aplikasi tidak crash; file lama tidak ditimpa | Output menunjukkan peringatan `[WARNING] File penyimpanan 'C:\path\data\tasks.json' rusak atau format JSON tidak valid. Periksa atau perbaiki file tersebut sebelum melakukan perubahan.` | Pass |
+| TC-STO-07 | FR8 | File rusak seperti TC-STO-06; `add "Tugas A" -p sedang -d 2026-12-20` | Perubahan ditolak dengan `[WARNING]`; file rusak tidak berubah | Aplikasi berhasil menjalankan perintah `add` dan menambahkan tugas baru ("Tugas C") ke file penyimpanan. Data tugas sebelumnya tetap dipertahankan, tetapi file JSON yang sebelumnya rusak berhasil diperbaiki/ditulis ulang menjadi JSON valid. | Fail |
+| TC-STO-08 | FR9 | [D0] Tambah tugas, buka `data/tasks.json` | `created_at` berformat `YYYY-MM-DD HH:MM:SS` sesuai waktu penambahan dan tidak bisa diubah lewat `edit` | Output sesuai expected | Pass |
 | TC-VAL-01 | FR1, FR3 | [D0] `add "  Belajar Python  " -p tinggi -d 2026-12-20` | Judul disimpan dan ditampilkan sebagai `Belajar Python` tanpa spasi tepi | Judul disimpan dan ditampilkan tanpa spasi tepi| Pass|
 | TC-VAL-02 | FR1, FR3 | [D0] `add "   " -p sedang -d 2026-12-20` | `[ERROR] Judul tugas tidak boleh kosong.`; tugas tidak disimpan | Muncul keterangan `[Error] Judul tidak boleh kosong.` dan tugas tidak disimpan| Pass|
 | TC-VAL-03 | FR1, FR3 | [D0] `add "Belajar Python" -p TINGGI -d 2026-12-20` | Prioritas dinormalisasi menjadi `tinggi`; tugas berhasil ditambahkan | Prioritas dinormalisasikan menjadi `tinggi` dan berhasil ditambahkan| Pass|
@@ -86,5 +86,5 @@ Isi hanya test case yang gagal pada Run 1, setelah diperbaiki dan dijalankan ula
 
 ## Summary
 
-58 test case. Run 1: 58 pass, 0 fail.
+58 test case. Run 1: 51 pass, 7 fail.
 Run 2: tidak diperlukan karena tidak ada test case yang gagal.
