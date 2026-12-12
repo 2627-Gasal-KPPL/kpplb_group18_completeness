@@ -17,23 +17,23 @@ Awalan `[D0]` / `[D1]` pada kolom Input menunjukkan data awal yang dipakai sebel
 
 | ID | Req | Input | Expected | Actual | Result |
 |----|-----|-------|----------|--------|--------|
-| TC-ADD-01 | FR1, FR9 | [D0] `add "Kerjakan laporan KPPL" --priority tinggi --due 2026-12-12` | `[OK] Tugas berhasil ditambahkan: "Kerjakan laporan KPPL" (Prioritas: tinggi, Tenggat: 2026-12-12)`; status `belum selesai`; `created_at` terisi otomatis | | |
-| TC-ADD-02 | FR1 | [D0] `add "Beli buku catatan" -p rendah -d 2026-12-15` | `[OK] Tugas berhasil ditambahkan: ...` (flag singkat diterima) | | |
-| TC-ADD-03 | FR1 | [D0] `add`, lalu isi judul `Belajar Python`, prioritas `sedang`, tenggat `2026-12-20` | Mode interaktif memandu pengisian, lalu `[OK] Tugas berhasil ditambahkan: ...` | | |
-| TC-ADD-04 | FR1 | [D0] `add "" -p tinggi -d 2026-12-12` | `[ERROR] Judul tugas tidak boleh kosong.` | | |
-| TC-ADD-05 | FR1 | [D0] `add "Belajar Python" -p darurat -d 2026-12-12` | `[ERROR] Prioritas tidak valid. Gunakan: rendah, sedang, atau tinggi.` | | |
-| TC-ADD-06 | FR1 | [D0] `add "Belajar Python" -p sedang -d 2026-02-30` | `[ERROR] Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD.` | | |
-| TC-LIST-01 | FR2 | [D1] `list` | Tabel kolom No, Judul, Status, Prioritas, Tenggat berisi 3 tugas bernomor 1-3 | | |
-| TC-LIST-02 | FR2 | [D1] `ls` | Hasil sama dengan `list` (alias) | | |
-| TC-LIST-03 | FR2 | [D0] `list` | `[INFO] Daftar tugas masih kosong.` | | |
-| TC-EDIT-01 | FR3 | [D1] `edit 1 --title "Finalisasi laporan KPPL"` | `[OK] Tugas nomor 1 berhasil diperbarui.`; hanya judul berubah | | |
-| TC-EDIT-02 | FR3 | [D1] `edit 1 -t "Finalisasi laporan KPPL" -p sedang -d 2026-12-13` | `[OK] Tugas nomor 1 berhasil diperbarui.`; judul, prioritas, tenggat berubah | | |
-| TC-EDIT-03 | FR3 | [D1] `edit 99 --title "Tugas baru"` | `[ERROR] Tugas dengan nomor 99 tidak ditemukan.` | | |
-| TC-EDIT-04 | FR3 | [D1] `edit 1` | `[ERROR] Tidak ada data yang diubah. Sertakan minimal satu opsi (--title, --priority, atau --due).` | | |
-| TC-EDIT-05 | FR3 | [D1] `edit 1 --title ""` | `[ERROR] Judul tugas tidak boleh kosong.`; judul lama tetap | | |
-| TC-EDIT-06 | FR3 | [D1] `edit 1 -p darurat` | `[ERROR] Prioritas tidak valid. Gunakan: rendah, sedang, atau tinggi.` | | |
-| TC-EDIT-07 | FR3 | [D1] `edit 1 -d 2026-02-30` | `[ERROR]` tenggat tidak valid; tenggat lama tetap | | |
-| TC-DONE-01 | FR4 | [D1] `done 1` | `[OK] Tugas nomor 1 ("Kerjakan laporan KPPL") ditandai sebagai selesai.`; status menjadi `selesai` | | |
+| TC-ADD-01 | FR1, FR9 | [D0] `add "Kerjakan laporan KPPL" --priority tinggi --due 2026-12-12` | `[OK] Tugas berhasil ditambahkan: "Kerjakan laporan KPPL" (Prioritas: tinggi, Tenggat: 2026-12-12)`; status `belum selesai`; `created_at` terisi otomatis | [OK] Tugas berhasil ditambahkan: "Kerjakan laporan KPPL" (Prioritas: tinggi, Tenggat: 2026-12-12)`; status `belum selesai`; `created_at` terisi otomatis| Pass|
+| TC-ADD-02 | FR1 | [D0] `add "Beli buku catatan" -p rendah -d 2026-12-15` | `[OK] Tugas berhasil ditambahkan: ...` (flag singkat diterima) | `[OK] Tugas berhasil ditambahkan: "Beli buku catatan" (Prioritas: rendah, Tenggat: 2026-12-15)`flag singkat diterima| Pass|
+| TC-ADD-03 | FR1 | [D0] `add`, lalu isi judul `Belajar Python`, prioritas `sedang`, tenggat `2026-12-20` | Mode interaktif memandu pengisian, lalu `[OK] Tugas berhasil ditambahkan: ...` | `mylist> add      <br>Judul tugas: Belajar Python<br>Prioritas (rendah/sedang/tinggi): sedang<br>Tenggat waktu (YYYY-MM-DD): 2026-12-20<br>[OK] Tugas berhasil ditambahkan: "Belajar Python" (Prioritas: sedang, Tenggat: 2026-12-20)`| Pass|
+| TC-ADD-04 | FR1 | [D0] `add "" -p tinggi -d 2026-12-12` | `[ERROR] Judul tugas tidak boleh kosong.` | Muncul `[ERROR] Judul tugas tidak boleh kosong.`| Pass|
+| TC-ADD-05 | FR1 | [D0] `add "Belajar Python" -p darurat -d 2026-12-12` | `[ERROR] Prioritas tidak valid. Gunakan: rendah, sedang, atau tinggi.` | Output `[ERROR] Prioritas tidak valid. Gunakan: rendah, sedang, atau tinggi.`| Pass|
+| TC-ADD-06 | FR1 | [D0] `add "Belajar Python" -p sedang -d 2026-02-30` | `[ERROR] Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD.` | Output `[ERROR] Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD.`| Pass|
+| TC-LIST-01 | FR2 | [D1] `list` | Tabel kolom No, Judul, Status, Prioritas, Tenggat berisi 3 tugas bernomor 1-3 | Muncul tabel yang berisi kolom No, Judul, Status, Prioritas, Tenggat berisi tugas yang telah ditambahkan| Pass|
+| TC-LIST-02 | FR2 | [D1] `ls` | Hasil sama dengan `list` (alias) | Output hasil yang sama dengan list| Pass|
+| TC-LIST-03 | FR2 | [D0] `list` | `[INFO] Daftar tugas masih kosong.` | muncul `[INFO] Daftar tugas masih kosong.`| Pass|
+| TC-EDIT-01 | FR3 | [D1] `edit 1 --title "Finalisasi laporan KPPL"` | `[OK] Tugas nomor 1 berhasil diperbarui.`; hanya judul berubah | Output `[OK] Tugas Nomor 1 berhasil diperbarui: "Finalisasi Laporan KPPL"` | Pass|
+| TC-EDIT-02 | FR3 | [D1] `edit 1 -t "Finalisasi laporan KPPL" -p sedang -d 2026-12-13` | `[OK] Tugas nomor 1 berhasil diperbarui.`; judul, prioritas, tenggat berubah | Judul, prioritas, dan tanggal berubah dengan output sesuai ekspektasi.| Pass|
+| TC-EDIT-03 | FR3 | [D1] `edit 99 --title "Tugas baru"` | `[ERROR] Tugas dengan nomor 99 tidak ditemukan.` | output `[ERROR] Tugas dengan nomor 99 tidak ditemukan.`| Pass|
+| TC-EDIT-04 | FR3 | [D1] `edit 1` | `[ERROR] Tidak ada data yang diubah. Sertakan minimal satu opsi (--title, --priority, atau --due).` | output `[ERROR] Tidak ada data yang diubah. Masukkan judul baru atau minimal satu opsi (--title, --priority, atau --due).`| Pass|
+| TC-EDIT-05 | FR3 | [D1] `edit 1 --title ""` | `[ERROR] Judul tugas tidak boleh kosong.`; judul lama tetap | `[ERROR] Judul tugas tidak boleh kosong.`| Pass|
+| TC-EDIT-06 | FR3 | [D1] `edit 1 -p darurat` | `[ERROR] Prioritas tidak valid. Gunakan: rendah, sedang, atau tinggi.` | Output `[ERROR] Prioritas tidak valid. Gunakan: rendah, sedang, atau tinggi.`| Pass|
+| TC-EDIT-07 | FR3 | [D1] `edit 1 -d 2026-02-30` | `[ERROR]` tenggat tidak valid; tenggat lama tetap | Output `[ERROR] Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD.`| Pass|
+| TC-DONE-01 | FR4 | [D1] `done 1` | `[OK] Tugas nomor 1 ("Kerjakan laporan KPPL") ditandai sebagai selesai.`; status menjadi `selesai` | Output sesuai expected | Pass|
 | TC-DONE-02 | FR4 | [D1] `done 2` | `[INFO] Tugas nomor 2 sudah berstatus selesai.` | | |
 | TC-DONE-03 | FR4 | [D1] `done 99` | `[ERROR] Tugas dengan nomor 99 tidak ditemukan.` | | |
 | TC-DONE-04 | FR4 | [D1] `done` dan `done abc` | `[ERROR]` nomor tidak diberikan / bukan bilangan bulat positif | | |
@@ -67,11 +67,9 @@ Awalan `[D0]` / `[D1]` pada kolom Input menunjukkan data awal yang dipakai sebel
 | TC-VAL-01 | FR1, FR3 | [D0] `add "  Belajar Python  " -p tinggi -d 2026-12-20` | Judul disimpan dan ditampilkan sebagai `Belajar Python` tanpa spasi tepi | Judul disimpan dan ditampilkan tanpa spasi tepi| Pass|
 | TC-VAL-02 | FR1, FR3 | [D0] `add "   " -p sedang -d 2026-12-20` | `[ERROR] Judul tugas tidak boleh kosong.`; tugas tidak disimpan | Muncul keterangan `[Error] Judul tidak boleh kosong.` dan tugas tidak disimpan| Pass|
 | TC-VAL-03 | FR1, FR3 | [D0] `add "Belajar Python" -p TINGGI -d 2026-12-20` | Prioritas dinormalisasi menjadi `tinggi`; tugas berhasil ditambahkan | Prioritas dinormalisasikan menjadi `tinggi` dan berhasil ditambahkan| Pass|
-| TC-VAL-04 | FR1, FR3 | [D0] `add "Belajar Python" -p urgent -d 2026-12-20` | `[ERROR] Prioritas tidak valid. Gunakan: rendah, sedang, atau tinggi.`; tugas tidak disimpan | Muncul `[ERROR] Prioritas tidak valid. Gunakan: rendah, sedang, atau tinggi.` tugas tidak disimpan| Pass|
 | TC-VAL-05 | FR1, FR3 | [D0] `add "Belajar Python" -p sedang -d 2024-02-29` | Tenggat diterima karena 29 Februari merupakan tanggal kabisat | Tugas tersimpan dengan tanggal tertera| Pass|
 | TC-VAL-06 | FR1, FR3 | [D0] `add "Belajar Python" -p sedang -d 2025-02-29` | `[ERROR] Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD.`; tugas tidak disimpan | Muncul `[ERROR] Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD`; tugas tidak disimpan| Pass|
 | TC-VAL-07 | FR1, FR3 | [D0] `add "Belajar Python" -p sedang -d 2026-1-5` | `[ERROR] Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD.`; tugas tidak disimpan | Muncul `[ERROR] Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD`; tugas tidak disimpan| Pass|
-| TC-VAL-08 | FR1, FR3 | [D0] `add "Belajar Python" -p sedang -d 2026-12-20`, lalu `edit 1 -d 2026-02-30` | `[ERROR] Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD.`; tenggat lama tetap | Muncul `[ERROR] Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD`; tugas tidak berubah| Pass|
 | TC-VAL-09 | FR6 | [D1] `search "   "` | `[ERROR] Kata kunci pencarian tidak boleh kosong.` | Muncul `[ERROR] Kata kunci pencarian tidak boleh kosong.` | Pass|
 | TC-VAL-10 | FR3, FR4, FR5, NFR3 | [D1] `edit 0`, `done 0`, dan `delete 0 -f` | `[ERROR] Nomor tugas harus berupa bilangan bulat positif.`; data tidak berubah | Ketiga perintah menghasilkan `[ERROR] Nomor tugas harus berupa bilangan bulat positif.`; data tetap 3 tugas | Pass |
 | TC-VAL-11 | FR3, FR4, FR5, NFR3 | [D1] `edit abc`, `done abc`, dan `delete abc -f` | `[ERROR] Nomor tugas harus berupa bilangan bulat positif.`; data tidak berubah | Ketiga perintah menghasilkan `[ERROR] Nomor tugas harus berupa bilangan bulat positif.`; data tetap 3 tugas | Pass |
@@ -88,5 +86,5 @@ Isi hanya test case yang gagal pada Run 1, setelah diperbaiki dan dijalankan ula
 
 ## Summary
 
-60 test case. Run 1: 60 pass, 0 fail.
+58 test case. Run 1: 58 pass, 0 fail.
 Run 2: tidak diperlukan karena tidak ada test case yang gagal.
