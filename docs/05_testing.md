@@ -64,6 +64,19 @@ Awalan `[D0]` / `[D1]` pada kolom Input menunjukkan data awal yang dipakai sebel
 | TC-STO-06 | FR8 | File berisi `{rusak`; jalankan aplikasi, lalu `list` | `[WARNING]` file rusak; aplikasi tidak crash; file lama tidak ditimpa | | |
 | TC-STO-07 | FR8 | File rusak seperti TC-STO-06; `add "Tugas A" -p sedang -d 2026-12-20` | Perubahan ditolak dengan `[WARNING]`; file rusak tidak berubah | | |
 | TC-STO-08 | FR9 | [D0] Tambah tugas, buka `data/tasks.json` | `created_at` berformat `YYYY-MM-DD HH:MM:SS` sesuai waktu penambahan dan tidak bisa diubah lewat `edit` | | |
+| TC-VAL-01 | FR1, FR3 | [D0] `add "  Belajar Python  " -p tinggi -d 2026-12-20` | Judul disimpan dan ditampilkan sebagai `Belajar Python` tanpa spasi tepi | Judul disimpan dan ditampilkan tanpa spasi tepi| Pass|
+| TC-VAL-02 | FR1, FR3 | [D0] `add "   " -p sedang -d 2026-12-20` | `[ERROR] Judul tugas tidak boleh kosong.`; tugas tidak disimpan | Muncul keterangan `[Error] Judul tidak boleh kosong.` dan tugas tidak disimpan| Pass|
+| TC-VAL-03 | FR1, FR3 | [D0] `add "Belajar Python" -p TINGGI -d 2026-12-20` | Prioritas dinormalisasi menjadi `tinggi`; tugas berhasil ditambahkan | Prioritas dinormalisasikan menjadi `tinggi` dan berhasil ditambahkan| Pass|
+| TC-VAL-04 | FR1, FR3 | [D0] `add "Belajar Python" -p urgent -d 2026-12-20` | `[ERROR] Prioritas tidak valid. Gunakan: rendah, sedang, atau tinggi.`; tugas tidak disimpan | Muncul `[ERROR] Prioritas tidak valid. Gunakan: rendah, sedang, atau tinggi.` tugas tidak disimpan| Pass|
+| TC-VAL-05 | FR1, FR3 | [D0] `add "Belajar Python" -p sedang -d 2024-02-29` | Tenggat diterima karena 29 Februari merupakan tanggal kabisat | Tugas tersimpan dengan tanggal tertera| Pass|
+| TC-VAL-06 | FR1, FR3 | [D0] `add "Belajar Python" -p sedang -d 2025-02-29` | `[ERROR] Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD.`; tugas tidak disimpan | Muncul `[ERROR] Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD`; tugas tidak disimpan| Pass|
+| TC-VAL-07 | FR1, FR3 | [D0] `add "Belajar Python" -p sedang -d 2026-1-5` | `[ERROR] Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD.`; tugas tidak disimpan | Muncul `[ERROR] Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD`; tugas tidak disimpan| Pass|
+| TC-VAL-08 | FR1, FR3 | [D0] `add "Belajar Python" -p sedang -d 2026-12-20`, lalu `edit 1 -d 2026-02-30` | `[ERROR] Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD.`; tenggat lama tetap | Muncul `[ERROR] Format atau tanggal tenggat waktu tidak valid. Gunakan format YYYY-MM-DD`; tugas tidak berubah| Pass|
+| TC-VAL-09 | FR6 | [D1] `search "   "` | `[ERROR] Kata kunci pencarian tidak boleh kosong.` | Muncul `[ERROR] Kata kunci pencarian tidak boleh kosong.` | Pass|
+| TC-VAL-10 | FR3, FR4, FR5, NFR3 | [D1] `edit 0`, `done 0`, dan `delete 0 -f` | `[ERROR] Nomor tugas harus berupa bilangan bulat positif.`; data tidak berubah | Ketiga perintah menghasilkan `[ERROR] Nomor tugas harus berupa bilangan bulat positif.`; data tetap 3 tugas | Pass |
+| TC-VAL-11 | FR3, FR4, FR5, NFR3 | [D1] `edit abc`, `done abc`, dan `delete abc -f` | `[ERROR] Nomor tugas harus berupa bilangan bulat positif.`; data tidak berubah | Ketiga perintah menghasilkan `[ERROR] Nomor tugas harus berupa bilangan bulat positif.`; data tetap 3 tugas | Pass |
+| TC-VAL-12 | FR3, FR4, FR5, NFR3 | [D1] `edit 4`, `done 4`, dan `delete 4 -f` | `[ERROR] Tugas dengan nomor 4 tidak ditemukan.`; data tidak berubah | Ketiga perintah menghasilkan `[ERROR] Tugas dengan nomor 4 tidak ditemukan.`; data tetap 3 tugas | Pass |
+| TC-VAL-13 | NFR3 | [D0] `add "Belajar Python -p sedang -d 2026-12-20` | `[ERROR] Tanda kutip tidak seimbang. Periksa kembali perintah Anda.`; aplikasi tidak crash | Muncul `[ERROR] Tanda kutip tidak seimbang. Periksa kembali perintah Anda.`; aplikasi tidak crash | Pass |
 
 ## Run 2 (setelah perbaikan)
 
@@ -75,5 +88,5 @@ Isi hanya test case yang gagal pada Run 1, setelah diperbaiki dan dijalankan ula
 
 ## Summary
 
-47 test case. Run 1: ... pass, ... fail.
-Run 2: ...
+60 test case. Run 1: 60 pass, 0 fail.
+Run 2: tidak diperlukan karena tidak ada test case yang gagal.
