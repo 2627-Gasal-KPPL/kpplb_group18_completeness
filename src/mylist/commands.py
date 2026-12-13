@@ -228,6 +228,40 @@ def handle_search(args: list[str], state: AppState) -> None:
         print(formatter.msg_info(f'Tugas dengan kata kunci "{keyword}" tidak ditemukan.'))
         return
     print(formatter.format_tasks_table(rows))
+
+
+def handle_filter(args: list[str], state: AppState) -> None:
+    """filter [--status <status>] [--priority <prioritas>] - menyaring daftar tugas."""
+    spec = {
+        "--status": ("status", True),
+        "-s": ("status", True),
+        "--priority": ("priority", True),
+        "-p": ("priority", True),
+    }
+    positional, flags = _parse_flags(args, spec)
+    if positional:
+        raise ValidationError(
+            "Format: filter [--status <belum selesai|selesai>] [--priority <prioritas>]"
+        )
+    if "status" not in flags and "priority" not in flags:
+        raise ValidationError(
+            "Minimal satu filter wajib diberikan: --status atau --priority."
+        )
+
+    ensure_storage_ready(state)
+    if not state.tasks:
+        print(formatter.msg_info("Daftar tugas masih kosong."))
+        return
+
+    status = str(flags["status"]) if "status" in flags else None
+    priority = str(flags["priority"]) if "priority" in flags else None
+    rows = tasks.filter_tasks(state.tasks, status=status, priority=priority)
+    if not rows:
+        print(formatter.msg_info("Tidak ada tugas yang cocok dengan filter."))
+        return
+    print(formatter.format_tasks_table(rows))
+
+
 FORCE_FLAGS = ("--force", "-f")
 
 

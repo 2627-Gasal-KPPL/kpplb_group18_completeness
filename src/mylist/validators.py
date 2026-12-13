@@ -25,6 +25,15 @@ def validate_priority(value: str) -> str:
     return cleaned
 
 
+def validate_status(value: str) -> str:
+    """Memvalidasi status (belum selesai, selesai) secara case-insensitive."""
+    cleaned = value.strip().lower()
+    if cleaned not in ("belum selesai", "selesai"):
+        raise ValidationError(
+            'Status tidak valid. Gunakan: "belum selesai" atau "selesai".'
+        )
+    return cleaned
+
 def validate_due_date(value: str) -> str:
     """Memvalidasi format tanggal YYYY-MM-DD dan keabsahan tanggal kalender."""
     cleaned = value.strip()

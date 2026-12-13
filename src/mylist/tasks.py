@@ -3,7 +3,12 @@
 from datetime import datetime
 
 from mylist.errors import TaskNotFoundError, ValidationError
-from mylist.validators import validate_due_date, validate_priority, validate_title
+from mylist.validators import (
+    validate_due_date,
+    validate_priority,
+    validate_status,
+    validate_title,
+)
 
 
 def _now_timestamp() -> str:
@@ -35,6 +40,11 @@ def add_task(
 def get_all_tasks(tasks: list[dict[str, str]]) -> list[tuple[int, dict[str, str]]]:
     """Mengembalikan daftar tugas berpasangan dengan nomor urut mulai dari 1."""
     return [(index, task) for index, task in enumerate(tasks, start=1)]
+
+
+def list_tasks(tasks: list[dict[str, str]]) -> list[tuple[int, dict[str, str]]]:
+    """Alias lama untuk get_all_tasks agar pemanggil tetap kompatibel."""
+    return get_all_tasks(tasks)
 
 def edit_task(
     tasks: list[dict[str, str]],
@@ -84,6 +94,28 @@ def search_tasks(tasks: list[dict], keyword: str) -> list[tuple[int, dict]]:
     needle = keyword.casefold()
     return [(number, task) for number, task in get_all_tasks(tasks)
             if needle in task["title"].casefold()]
+
+
+def filter_tasks(
+    tasks: list[dict[str, str]],
+    status: str | None = None,
+    priority: str | None = None,
+) -> list[tuple[int, dict[str, str]]]:
+    """Menyaring tugas berdasarkan status dan/atau prioritas (AND)."""
+    if status is None and priority is None:
+        raise ValidationError(
+            "Minimal satu filter wajib diberikan: --status atau --priority."
+        )
+
+    clean_status = validate_status(status) if status is not None else None
+    clean_priority = validate_priority(priority) if priority is not None else None
+
+    return [
+        (number, task)
+        for number, task in get_all_tasks(tasks)
+        if (clean_status is None or task["status"].casefold() == clean_status)
+        and (clean_priority is None or task["priority"].casefold() == clean_priority)
+    ]
 
 def delete_task(tasks: list[dict], number: int) -> dict:
     """Menghapus tugas pada indeks nomor - 1 dan mengembalikan tugas yang dihapus.
