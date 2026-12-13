@@ -108,6 +108,10 @@ def save_tasks(tasks: list[dict[str, str]], path: Path | None = None) -> None:
     """Menyimpan seluruh daftar tugas ke file JSON secara atomik."""
     _validate_structure(tasks, on_load=False)
     target = path if path is not None else get_data_path()
+
+    if target.exists():
+        load_tasks(target)
+
     tmp_path = target.with_name(f"{target.name}.tmp")
 
     try:
