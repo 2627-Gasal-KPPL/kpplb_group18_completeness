@@ -78,13 +78,18 @@ Awalan `[D0]` / `[D1]` pada kolom Input menunjukkan data awal yang dipakai sebel
 
 ## Run 2 (setelah perbaikan)
 
-Isi hanya test case yang gagal pada Run 1, setelah diperbaiki dan dijalankan ulang.
+| ID     | Actual | Result |
+|--------|--------|--------|
+| TC-FLT-01 | Output menampilkan hanya tugas yang sudah selesai, nomor tugas tetap | Pass |
+| TC-FLT-02 | Output menampilkan hanya tugas yang berprioritas tinggi, nomor tugas tetap | Pass |
+| TC-FLT-03 | Output menampilkan hanya tugas yang berprioritas tinggi dan berstatus belum selesai, nomor tugas tetap | Pass |
+| TC-FLT-04 | Menampilkan pesan `[ERROR] Status tidak valid. Gunakan: "belum selesai" atau "selesai".` | Pass |
+| TC-FLT-05 | Perintah tidak diproses karena tidak ada setidaknya satu filter. Menampilkan pesan `[ERROR] Minimal satu filter wajib diberikan: --status atau --priority.` | Pass |
+| TC-FLT-06 | Output menampilkan pesan `[INFO] Tidak ada tugas yang cocok dengan filter.` | Pass |
+| TC-STO-06 | Muncul `[WARNING] File penyimpanan 'C:\Users\lenovo\Documents\kppl-final\data\tasks.json' rusak atau format JSON tidak valid. Periksa atau perbaiki file tersebut sebelum melakukan perubahan.` | Pass |
 
-| ID | Actual | Result |
-|----|--------|--------|
-| | | |
 
 ## Summary
 
 58 test case. Run 1: 51 pass, 7 fail.
-Run 2: tidak diperlukan karena tidak ada test case yang gagal.
+Run 2: all 7 pass.
